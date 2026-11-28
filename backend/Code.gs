@@ -916,14 +916,14 @@ function handleAgentAction_(action, payload, requestId) {
     case 'update_menu': {
       data = agentActionData_(payload);
       data.id = agentRequiredId_(data, 'menu');
-      var updatedMenu = saveMenu(ADMIN_PASSWORD, data);
+      var updatedMenu = saveMenu(getAdminPassword_(), data);
       return agentResponse_(true, updatedMenu.message || 'Menu berhasil diperbarui.',
         updatedMenu, requestId);
     }
 
     case 'save_menu': {
       data = agentActionData_(payload);
-      var savedMenu = saveMenu(ADMIN_PASSWORD, data);
+      var savedMenu = saveMenu(getAdminPassword_(), data);
       return agentResponse_(true, savedMenu.message || 'Menu berhasil disimpan.',
         savedMenu, requestId);
     }
@@ -931,7 +931,7 @@ function handleAgentAction_(action, payload, requestId) {
     case 'delete_menu': {
       data = agentActionData_(payload);
       var menuId = agentRequiredId_(data, 'menu');
-      var deletedMenu = deleteMenu(ADMIN_PASSWORD, menuId);
+      var deletedMenu = deleteMenu(getAdminPassword_(), menuId);
       return agentResponse_(true, deletedMenu.message || 'Menu berhasil dihapus.',
         deletedMenu, requestId);
     }
@@ -939,7 +939,7 @@ function handleAgentAction_(action, payload, requestId) {
     case 'save_announcement':
     case 'update_announcement': {
       data = agentActionData_(payload);
-      var savedAnnouncement = saveAnnouncement(ADMIN_PASSWORD, data);
+      var savedAnnouncement = saveAnnouncement(getAdminPassword_(), data);
       return agentResponse_(true,
         savedAnnouncement.message || 'Pengumuman berhasil disimpan.',
         savedAnnouncement, requestId);
@@ -963,7 +963,7 @@ function handleAgentAction_(action, payload, requestId) {
     }
 
     case 'get_all_agendas': {
-      var allAgendas = getAllAgendas(ADMIN_PASSWORD);
+      var allAgendas = getAllAgendas(getAdminPassword_());
       return agentResponse_(true, 'Semua agenda berhasil diambil.',
         { agendas: allAgendas, total: allAgendas.length }, requestId);
     }
@@ -971,7 +971,7 @@ function handleAgentAction_(action, payload, requestId) {
     case 'add_agenda': {
       data = agentActionData_(payload);
       delete data.id;
-      var addedAgenda = saveAgenda(ADMIN_PASSWORD, data);
+      var addedAgenda = saveAgenda(getAdminPassword_(), data);
       return agentResponse_(true, addedAgenda.message || 'Agenda berhasil ditambahkan.',
         addedAgenda, requestId);
     }
@@ -979,14 +979,14 @@ function handleAgentAction_(action, payload, requestId) {
     case 'update_agenda': {
       data = agentActionData_(payload);
       data.id = agentRequiredId_(data, 'agenda');
-      var updatedAgenda = saveAgenda(ADMIN_PASSWORD, data);
+      var updatedAgenda = saveAgenda(getAdminPassword_(), data);
       return agentResponse_(true, updatedAgenda.message || 'Agenda berhasil diperbarui.',
         updatedAgenda, requestId);
     }
 
     case 'save_agenda': {
       data = agentActionData_(payload);
-      var savedAgenda = saveAgenda(ADMIN_PASSWORD, data);
+      var savedAgenda = saveAgenda(getAdminPassword_(), data);
       return agentResponse_(true, savedAgenda.message || 'Agenda berhasil disimpan.',
         savedAgenda, requestId);
     }
@@ -994,7 +994,7 @@ function handleAgentAction_(action, payload, requestId) {
     case 'delete_agenda': {
       data = agentActionData_(payload);
       var agendaId = agentRequiredId_(data, 'agenda');
-      var deletedAgenda = deleteAgenda(ADMIN_PASSWORD, agendaId);
+      var deletedAgenda = deleteAgenda(getAdminPassword_(), agendaId);
       return agentResponse_(true, deletedAgenda.message || 'Agenda berhasil dihapus.',
         deletedAgenda, requestId);
     }
@@ -1006,14 +1006,14 @@ function handleAgentAction_(action, payload, requestId) {
 
     case 'save_quick_access': {
       data = agentActionData_(payload);
-      var quickSaved = saveQuickAccessMenu(ADMIN_PASSWORD, data);
+      var quickSaved = saveQuickAccessMenu(getAdminPassword_(), data);
       return agentResponse_(true, quickSaved.message, quickSaved, requestId);
     }
 
     case 'delete_quick_access': {
       data = agentActionData_(payload);
       var quickId = agentRequiredId_(data, 'akses cepat');
-      var quickDeleted = deleteQuickAccessMenu(ADMIN_PASSWORD, quickId);
+      var quickDeleted = deleteQuickAccessMenu(getAdminPassword_(), quickId);
       return agentResponse_(true, quickDeleted.message, quickDeleted, requestId);
     }
 
@@ -1027,7 +1027,7 @@ function handleAgentAction_(action, payload, requestId) {
       data = agentActionData_(payload);
       if (action === 'add_presensi_activity') delete data.id;
       if (action === 'update_presensi_activity') data.id = agentRequiredId_(data, 'kegiatan presensi');
-      var presensiSaved = savePresensiActivity(ADMIN_PASSWORD, data);
+      var presensiSaved = savePresensiActivity(getAdminPassword_(), data);
       return agentResponse_(true, presensiSaved.message, presensiSaved, requestId);
     }
 
