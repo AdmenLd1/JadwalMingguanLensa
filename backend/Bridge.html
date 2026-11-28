@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jadwal Mingguan Bridge</title></head><body><script>
+(function(){
+  "use strict";
+  var ALLOWED_PARENT="https://admenld1.github.io";
+  window.parent.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",type:"READY"},ALLOWED_PARENT);
+  window.addEventListener("message",function(event){
+    if(event.source!==window.parent || event.origin!==ALLOWED_PARENT)return;
+    var req=event.data||{};if(req.channel!=="JADWAL_MINGGUAN_BRIDGE" || req.type!=="CALL")return;
+    var id=String(req.id||"");
+    google.script.run.withSuccessHandler(function(result){
+      window.parent.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",type:"RESULT",id:id,success:true,result:result},ALLOWED_PARENT);
+    }).withFailureHandler(function(err){
+      window.parent.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",type:"RESULT",id:id,success:false,error:err&&err.message?err.message:String(err||"Kesalahan server")},ALLOWED_PARENT);
+    }).dispatchClientCall(String(req.method||""),Array.isArray(req.args)?req.args:[]);
+  });
+})();
+</script></body></html>
