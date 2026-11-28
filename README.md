@@ -19,6 +19,8 @@ Frontend GitHub Pages memakai backend Google Apps Script dan database Google She
    - `MASTER_EMPLOYEE_SPREADSHEET_ID` — ID spreadsheet master pegawai.
    - `SUKET_TEMPLATE_FILE_ID` — ID file template SUKET.
    - `SUKET_NATIVE_TEMPLATE_ID` — jika template Google Docs native sudah dikonfigurasi.
+   - `REKAP_CUTI_MASTER_ID` — ID spreadsheet master rekap cuti.
+   - `SUKET_TJ_TEMPLATE_ID_V2` dan `SUKET_GANGGUAN_TEMPLATE_ID_V2` — ID dokumen template SUKET Turun Jaga dan Gangguan Sistem.
    - Folder modul sesuai project lama: `TJ_PRESENSI_ROOT_FOLDER_ID`, `TJ_PRESENSI_PHOTO_FOLDER_ID`, `TJ_PRESENSI_SIGNATURE_FOLDER_ID`, `TJ_SUKET_DOC_FOLDER_ID`, dan `TJ_SUKET_PDF_FOLDER_ID`.
    - `AGENT_API_KEY` jika AI Agent akan digunakan.
 5. Berikan akses yang sesuai kepada akun pemilik/deployment untuk spreadsheet master dan folder/file Drive.
