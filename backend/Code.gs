@@ -2470,7 +2470,7 @@ function approveAndIssueStandaloneSuketV2(password,id){
     if(r[16]==='PDF terbit'&&r[19])return {success:true,pdfUrl:r[19],message:'SUKET ini sudah diterbitkan sebelumnya.'};
     if(!['Menunggu Persetujuan','Disetujui'].includes(String(r[16])))throw new Error('Status pengajuan tidak dapat diterbitkan.');
     const jenis=String(r[1]),employee=getEmployeeDetails(String(r[2]));const folders=getTjFolders_();
-    const templateId=jenis==='TURUN_JAGA'?SUKET_TJ_TEMPLATE_ID_V2:SUKET_GANGGUAN_TEMPLATE_ID_V2;
+    const templateProps=PropertiesService.getScriptProperties();const templateId=jenis==='TURUN_JAGA'?templateProps.getProperty(SUKET_TJ_TEMPLATE_ID_V2_PROP):templateProps.getProperty(SUKET_GANGGUAN_TEMPLATE_ID_V2_PROP);
     const template=DriveApp.getFileById(templateId);if(template.getMimeType()!=='application/vnd.google-apps.document')throw new Error('Template harus berupa Google Dokumen.');
     const safe=employee.name.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,60),stamp=Utilities.formatDate(new Date(),'Asia/Jakarta','yyyyMMdd_HHmmss');
     docCopy=template.makeCopy('SUKET_'+jenis+'_'+safe+'_'+stamp,folders.docs);const doc=DocumentApp.openById(docCopy.getId()),body=doc.getBody();
