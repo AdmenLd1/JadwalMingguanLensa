@@ -2120,7 +2120,7 @@ function getPresensiApiSummary_() {
 // Database master pegawai: spreadsheet yang ditentukan pemilik.
 // Modul ini TIDAK membuat/mengubah sheet, baris, atau kolom apa pun.
 // =====================================================================
-const REKAP_CUTI_MASTER_ID = '1341oxz8oDcLrlkANdF08oBVP49FuiOpIW1qspmbuMqw';
+const REKAP_CUTI_MASTER_ID_PROP = 'REKAP_CUTI_MASTER_ID';
 const REKAP_CUTI_SHEETS = {
   PNS: 'PNS',
   PPPK: 'PPPK',
@@ -2166,7 +2166,7 @@ function rekapCutiFindHeader_(sheet) {
 function rekapCutiGetSheet_(category) {
   const sheetName = REKAP_CUTI_SHEETS[String(category || '')];
   if (!sheetName) throw new Error('Kelompok kepegawaian tidak dikenal.');
-  const ss = SpreadsheetApp.openById(REKAP_CUTI_MASTER_ID);
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty(REKAP_CUTI_MASTER_ID_PROP));
   const sheet = ss.getSheetByName(sheetName);
   if (!sheet) throw new Error('Sheet "' + sheetName + '" tidak ditemukan pada database master pegawai.');
   return {sheet: sheet, meta: rekapCutiFindHeader_(sheet)};
@@ -2405,8 +2405,8 @@ function deleteRekapTJRecord(id){
 // MODUL TAMBAHAN SUKET LENSA: TURUN JAGA & GANGGUAN SISTEM
 // Satu penerbitan SUKET TURUN JAGA mengonsumsi tepat satu hak TJ FIFO.
 // =====================================================================
-const SUKET_TJ_TEMPLATE_ID_V2 = '1aM_9M9b2QYHCN5xSB41bR7x5M0LmIyKTUJ6ryKohqmE';
-const SUKET_GANGGUAN_TEMPLATE_ID_V2 = '1b17rgM-Jzj2WLQLldS9cbkEzLDtLCqsYbkKLzCdAPfI';
+const SUKET_TJ_TEMPLATE_ID_V2_PROP = 'SUKET_TJ_TEMPLATE_ID_V2';
+const SUKET_GANGGUAN_TEMPLATE_ID_V2_PROP = 'SUKET_GANGGUAN_TEMPLATE_ID_V2';
 const SUKET_STANDALONE_SHEET_V2 = 'SUKET_PENGAJUAN_MANDIRI';
 function getStandaloneSuketSheetV2_(){
   const ss=getDatabase_(); let sh=ss.getSheetByName(SUKET_STANDALONE_SHEET_V2);
