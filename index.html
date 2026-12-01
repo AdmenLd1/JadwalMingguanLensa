@@ -1653,7 +1653,7 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
     <div class="tj-form-note" style="margin:14px 0 18px;padding:15px 18px;border:1px solid #b9d9ca;border-radius:14px;background:linear-gradient(120deg,#effcf5,#eff7ff);color:#285568;line-height:1.65"><b>ℹ Informasi Pengembangan</b><br>Portal SUKET LENSA masih dalam tahap pengembangan dan penyempurnaan. Meskipun demikian, portal sudah dapat digunakan. Mohon pastikan kembali data yang dikirim sudah benar dan simpan bukti pengajuan.</div>
 
     <section class="tj-panel tj-proposal-panel">
-      <div class="tj-panel-heading"><div><h3>Pengajuan SUKET & Presensi Kegiatan</h3><p>Isi satu formulir. Pengajuan langsung masuk ke daftar dan menunggu verifikasi admin.</p></div></div>
+      <div class="tj-panel-heading"><div><h3 id="tjCombinedFormHeading">Pengajuan SUKET & Presensi Kegiatan</h3><p>Isi satu formulir. Pengajuan langsung masuk ke daftar dan menunggu verifikasi admin.</p></div></div>
       <div class="field full" style="margin:12px 0 18px;padding:14px;border:1px solid #cfe5dc;border-radius:16px;background:linear-gradient(135deg,#effcf5,#eff8ff)">
         <label for="suketJenisSelector" style="font-weight:800">Pilih jenis Surat Keterangan</label>
         <select id="suketJenisSelector" onchange="switchSuketJenisV2()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #b8d8cf">
@@ -1682,8 +1682,8 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
         <div class="field full"><label for="tjCombinedEmployee">Nama pegawai <span class="required-note">(Wajib diisi)</span></label><select id="tjCombinedEmployee" onchange="onCombinedEmployeeChange()"><option value="">Memuat daftar pegawai...</option></select></div>
         <div class="tj-identity-card full" id="tjCombinedEmployeeDetails" style="display:none"><div><small>NIP</small><b id="tjCombinedNip">—</b></div><div><small>Jabatan</small><b id="tjCombinedPosition">—</b></div><div><small>Pangkat/Golongan</small><b id="tjCombinedRank">—</b></div><div><small>Instansi</small><b>UPT Puskesmas Lendah I</b></div></div>
         <div class="field full"><label for="tjCombinedTitle" id="tjCombinedTitleLabel">Nama/judul kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedTitle" maxlength="220" placeholder="Contoh: Pertemuan Koordinasi Lintas Program"></div>
-        <div class="field"><label for="tjCombinedDate">Tanggal kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedDate" type="date"></div>
-        <div class="field"><label for="tjCombinedLocation">Lokasi kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedLocation" maxlength="220" placeholder="Lokasi kegiatan"></div>
+        <div class="field"><label for="tjCombinedDate" id="tjCombinedDateLabel">Tanggal kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedDate" type="date"></div>
+        <div class="field"><label for="tjCombinedLocation" id="tjCombinedLocationLabel">Lokasi kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedLocation" maxlength="220" placeholder="Lokasi kegiatan"></div>
         <div class="field"><label for="tjCombinedStart">Waktu mulai <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedStart" type="time" step="60"></div>
         <div class="field"><label for="tjCombinedEnd">Waktu selesai</label><input id="tjCombinedEnd" type="time" step="60"></div>
         <div class="field full tj-endtime-option"><label class="tj-inline-check" for="tjCombinedEndNotSet"><input id="tjCombinedEndNotSet" type="checkbox" onchange="toggleCombinedEndTime()"> <span>Waktu selesai belum ditentukan</span></label></div>
@@ -3829,6 +3829,11 @@ function switchSuketJenisV2(){
  const info={KEDINASAN:'Untuk pengajuan surat keterangan kegiatan kedinasan dan presensi kegiatan.',NON_KEDINASAN:'Untuk keperluan pribadi/non-kedinasan, termasuk permohonan surat keterangan dispensasi bagi pegawai yang sedang izin dan memperoleh persetujuan dispensasi.',TURUN_JAGA:'Menu ini digunakan untuk pengajuan SUKET pengganti hari libur/Turun Jaga.',GANGGUAN_SISTEM:'Menu ini digunakan untuk pengajuan SUKET terkait gangguan sistem presensi.'};
  document.getElementById('suketJenisInfoV2').textContent=info[jenis]||'';
  const non=jenis==='NON_KEDINASAN',label=document.getElementById('tjCombinedTitleLabel'),input=document.getElementById('tjCombinedTitle'),reward=document.getElementById('tjCombinedRewardWrap');
+ const formHeading=document.getElementById('tjCombinedFormHeading');
+ if(formHeading)formHeading.textContent=non?'Pengajuan SUKET Non Kedinasan':'Pengajuan SUKET & Presensi Kegiatan';
+ const dateLabel=document.getElementById('tjCombinedDateLabel'),locationLabel=document.getElementById('tjCombinedLocationLabel');
+ if(dateLabel)dateLabel.innerHTML=(non?'Tanggal keperluan':'Tanggal kegiatan')+' <span class="required-note">(Wajib diisi)</span>';
+ if(locationLabel)locationLabel.innerHTML=(non?'Lokasi/Tempat':'Lokasi kegiatan')+' <span class="required-note">(Wajib diisi)</span>';
  if(label)label.innerHTML=(non?'Keperluan':'Nama/judul kegiatan')+' <span class="required-note">(Wajib diisi)</span>';
  if(input)input.placeholder=non?'Contoh: Keperluan administrasi keluarga / dispensasi selama izin':'Contoh: Pertemuan Koordinasi Lintas Program';
  if(reward)reward.style.display=non?'none':'block';
