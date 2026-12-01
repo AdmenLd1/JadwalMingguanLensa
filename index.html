@@ -1657,7 +1657,7 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
       <div class="field full" style="margin:12px 0 18px;padding:14px;border:1px solid #cfe5dc;border-radius:16px;background:linear-gradient(135deg,#effcf5,#eff8ff)">
         <label for="suketJenisSelector" style="font-weight:800">Pilih jenis Surat Keterangan</label>
         <select id="suketJenisSelector" onchange="switchSuketJenisV2()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #b8d8cf">
-          <option value="KEDINASAN">SUKET KEGIATAN KEDINASAN</option><option value="TURUN_JAGA">SUKET TURUN JAGA</option><option value="GANGGUAN_SISTEM">SUKET GANGGUAN SISTEM</option>
+          <option value="KEDINASAN">SUKET KEGIATAN KEDINASAN</option><option value="NON_KEDINASAN">SUKET NON KEDINASAN</option><option value="TURUN_JAGA">SUKET TURUN JAGA</option><option value="GANGGUAN_SISTEM">SUKET GANGGUAN SISTEM</option>
         </select>
         <div id="suketJenisInfoV2" style="font-size:13px;color:#45665a;margin-top:8px">Menu ini digunakan untuk pengajuan SUKET Kegiatan Kedinasan.</div>
       </div>
@@ -1681,7 +1681,7 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
       <div id="tjCombinedForm" class="tj-form-grid">
         <div class="field full"><label for="tjCombinedEmployee">Nama pegawai <span class="required-note">(Wajib diisi)</span></label><select id="tjCombinedEmployee" onchange="onCombinedEmployeeChange()"><option value="">Memuat daftar pegawai...</option></select></div>
         <div class="tj-identity-card full" id="tjCombinedEmployeeDetails" style="display:none"><div><small>NIP</small><b id="tjCombinedNip">—</b></div><div><small>Jabatan</small><b id="tjCombinedPosition">—</b></div><div><small>Pangkat/Golongan</small><b id="tjCombinedRank">—</b></div><div><small>Instansi</small><b>UPT Puskesmas Lendah I</b></div></div>
-        <div class="field full"><label for="tjCombinedTitle">Nama/judul kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedTitle" maxlength="220" placeholder="Contoh: Pertemuan Koordinasi Lintas Program"></div>
+        <div class="field full"><label for="tjCombinedTitle" id="tjCombinedTitleLabel">Nama/judul kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedTitle" maxlength="220" placeholder="Contoh: Pertemuan Koordinasi Lintas Program"></div>
         <div class="field"><label for="tjCombinedDate">Tanggal kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedDate" type="date"></div>
         <div class="field"><label for="tjCombinedLocation">Lokasi kegiatan <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedLocation" maxlength="220" placeholder="Lokasi kegiatan"></div>
         <div class="field"><label for="tjCombinedStart">Waktu mulai <span class="required-note">(Wajib diisi)</span></label><input id="tjCombinedStart" type="time" step="60"></div>
@@ -1692,7 +1692,7 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
         <div class="field"><label for="tjCombinedActivityPhoto">Foto dokumentasi kegiatan <span class="optional-note">(Opsional)</span></label><input id="tjCombinedActivityPhoto" type="file" accept="image/*" capture="environment" onchange="onCombinedPhotoSelected(this.files&&this.files[0],'activity')"><small class="tj-muted">Unggah foto kegiatan yang dilaksanakan.</small><div id="tjCombinedActivityPhotoInfo" class="tj-muted"></div></div>
         <div class="field full"><label for="tjConclusionTemplate">Pilihan template kesimpulan (opsional)</label><select id="tjConclusionTemplate" onchange="applySuketTemplate('tjConclusionTemplate','tjCombinedConclusion')"><option value="">Pilih contoh kesimpulan...</option><option>Kegiatan terlaksana sesuai rencana dan berjalan dengan lancar.</option><option>Kegiatan terlaksana dengan baik serta mendapat partisipasi aktif peserta.</option><option>Tujuan kegiatan tercapai sesuai dengan sasaran yang telah ditetapkan.</option><option>Pelaksanaan kegiatan berjalan tertib, aman, dan sesuai prosedur.</option><option>Kegiatan telah dilaksanakan dan hasilnya telah didokumentasikan.</option><option>Ditemukan beberapa kendala teknis yang dapat ditindaklanjuti.</option><option>Koordinasi lintas program berjalan baik dan menghasilkan kesepakatan bersama.</option></select></div><div class="field full"><label for="tjCombinedConclusion">Kesimpulan <span class="required-note">(Wajib diisi)</span></label><textarea id="tjCombinedConclusion" rows="2" maxlength="200" oninput="updateCombinedCount('tjCombinedConclusion','tjCombinedConclusionCount')" placeholder="Bisa menulis sendiri atau memilih template di atas"></textarea><small class="tj-muted"><span id="tjCombinedConclusionCount">0</span>/200 karakter</small></div>
         <div class="field full"><label for="tjFollowUpTemplate">Pilihan template tindak lanjut (opsional)</label><select id="tjFollowUpTemplate" onchange="applySuketTemplate('tjFollowUpTemplate','tjCombinedFollowUp')"><option value="">Pilih contoh tindak lanjut...</option><option>Melakukan pemantauan dan evaluasi terhadap hasil kegiatan.</option><option>Menindaklanjuti hasil kegiatan sesuai tugas dan fungsi masing-masing.</option><option>Melakukan koordinasi dengan unit terkait untuk pelaksanaan tindak lanjut.</option><option>Menyampaikan hasil kegiatan kepada pimpinan dan pihak terkait.</option><option>Melengkapi dokumentasi dan laporan hasil kegiatan.</option><option>Menjadwalkan kegiatan lanjutan sesuai kebutuhan.</option><option>Melakukan perbaikan terhadap kendala yang ditemukan saat kegiatan.</option><option>Mempertahankan pelaksanaan kegiatan dan meningkatkan kualitas layanan.</option></select></div><div class="field full"><label for="tjCombinedFollowUp">Rencana Tindak Lanjut <span class="required-note">(Wajib diisi)</span></label><textarea id="tjCombinedFollowUp" rows="2" maxlength="200" oninput="updateCombinedCount('tjCombinedFollowUp','tjCombinedFollowUpCount')" placeholder="Bisa menulis sendiri atau memilih template di atas"></textarea><small class="tj-muted"><span id="tjCombinedFollowUpCount">0</span>/200 karakter</small></div>
-        <div class="field full" style="padding:12px 14px;border:1px solid #b9e4cf;border-radius:13px;background:#f0fdf4"><label class="tj-inline-check" for="tjCombinedRewardTJ"><input id="tjCombinedRewardTJ" type="checkbox"> <span><b>Apakah kegiatan ini mendapatkan reward Turun Jaga (TJ)?</b><small style="display:block;color:#52715e">Centang hanya jika kegiatan ini menghasilkan hak reward Turun Jaga baru. Jika SUKET ini digunakan untuk mengambil hak Turun Jaga yang sudah diperoleh sebelumnya, jangan centang pilihan ini; gunakan menu SUKET TURUN JAGA.</small></span></label></div>
+        <div class="field full" id="tjCombinedRewardWrap" style="padding:12px 14px;border:1px solid #b9e4cf;border-radius:13px;background:#f0fdf4"><label class="tj-inline-check" for="tjCombinedRewardTJ"><input id="tjCombinedRewardTJ" type="checkbox"> <span><b>Apakah kegiatan ini mendapatkan reward Turun Jaga (TJ)?</b><small style="display:block;color:#52715e">Centang hanya jika kegiatan ini menghasilkan hak reward Turun Jaga baru. Jika SUKET ini digunakan untuk mengambil hak Turun Jaga yang sudah diperoleh sebelumnya, jangan centang pilihan ini; gunakan menu SUKET TURUN JAGA.</small></span></label></div>
         <div class="field full"><label>Tanda tangan digital pegawai <span class="required-note">(Wajib diisi)</span></label><div class="tj-signature-wrap"><canvas id="tjCombinedSignature" width="900" height="300" aria-label="Area tanda tangan digital"></canvas></div><div class="tj-signature-actions"><span class="tj-muted">Tanda tangan dengan mouse atau jari.</span><button type="button" class="button secondary" onclick="clearCombinedSignature()">Bersihkan tanda tangan</button></div></div>
         <div class="field full tj-consent-field"><label class="tj-inline-check"><input id="tjCombinedConsent" type="checkbox"> <span>Saya menyatakan data kegiatan dan presensi yang saya kirim benar. <span class="required-note">(Wajib diisi)</span></span></label></div>
         <div class="field full actions"><button class="button green" id="tjCombinedSubmit" onclick="submitCombinedTjForm()">Kirim</button></div>
@@ -1775,6 +1775,7 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
         <div class="tj-attendance-admin-heading"><div><h4 class="tj-subheading">Daftar Pengajuan SUKET</h4><p>Pilih jenis SUKET untuk melihat dan mengelola pengajuan, pemeriksaan, persetujuan, serta dokumen terbit.</p></div></div>
         <div class="suket-admin-type-groups">
           <details class="suket-type-box" ontoggle="if(this.open)loadAdminSuketType('KEDINASAN')"><summary><span class="suket-type-icon">📋</span><span class="suket-type-heading"><b>SUKET Kegiatan Kedinasan</b><small>Pengajuan kegiatan, presensi, verifikasi, dan penerbitan SUKET</small></span><span class="suket-type-chevron">⌄</span></summary><div class="suket-type-content"><div class="tj-filter-row"><button class="button secondary" onclick="loadAdminSuketType('KEDINASAN',true)">↻ Muat Ulang</button></div><div id="tjAdminSuketKedinasan"><div class="tj-empty">Buka menu ini untuk memuat pengajuan Kedinasan.</div></div></div></details>
+          <details class="suket-type-box" ontoggle="if(this.open)loadAdminSuketType('NON_KEDINASAN')"><summary><span class="suket-type-icon">📄</span><span class="suket-type-heading"><b>SUKET Non Kedinasan</b><small>Pengajuan keperluan pribadi/dispensasi, pemeriksaan, dan penerbitan PDF</small></span><span class="suket-type-chevron">⌄</span></summary><div class="suket-type-content"><div class="tj-filter-row"><button class="button secondary" onclick="loadAdminSuketType('NON_KEDINASAN',true)">↻ Muat Ulang</button></div><div id="tjAdminSuketNonKedinasan"><div class="tj-empty">Buka menu ini untuk memuat pengajuan Non Kedinasan.</div></div></div></details>
           <details class="suket-type-box" ontoggle="if(this.open)loadAdminSuketType('TURUN_JAGA')"><summary><span class="suket-type-icon">🌙</span><span class="suket-type-heading"><b>SUKET Turun Jaga</b><small>Pengajuan, persetujuan, penerbitan PDF, dan riwayat</small></span><span class="suket-type-chevron">⌄</span></summary><div class="suket-type-content"><div class="tj-filter-row"><button class="button secondary" onclick="loadAdminSuketType('TURUN_JAGA',true)">↻ Muat Ulang</button></div><div id="tjAdminSuketTurunJaga"><div class="tj-empty">Buka menu ini untuk memuat pengajuan Turun Jaga.</div></div></div></details>
           <details class="suket-type-box" ontoggle="if(this.open)loadAdminSuketType('GANGGUAN_SISTEM')"><summary><span class="suket-type-icon">🖥️</span><span class="suket-type-heading"><b>SUKET Gangguan Sistem</b><small>Pengajuan, pemeriksaan bukti, persetujuan, dan penerbitan PDF</small></span><span class="suket-type-chevron">⌄</span></summary><div class="suket-type-content"><div class="tj-filter-row"><button class="button secondary" onclick="loadAdminSuketType('GANGGUAN_SISTEM',true)">↻ Muat Ulang</button></div><div id="tjAdminSuketGangguanSistem"><div class="tj-empty">Buka menu ini untuk memuat pengajuan Gangguan Sistem.</div></div></div></details>
         </div>
@@ -3197,9 +3198,10 @@ function submitCombinedTjForm(){
   if(conclusion.length>200||followUp.length>200){showToast('Kesimpulan dan rencana tindak lanjut maksimal 200 karakter.');return;}
   if(!combinedSigInk){showToast('Tanda tangan digital wajib diisi.');return;}
   if(!document.getElementById('tjCombinedConsent').checked){showToast('Centang pernyataan kebenaran data.');return;}
-  const payload={employeeKey:key,title:title,date:date,location:location,startTime:startTime,endTime:endTime,endTimeNotSet:endNotSet,
+  const jenisSurat=document.getElementById("suketJenisSelector").value;
+  const payload={jenisSurat:jenisSurat,employeeKey:key,title:title,date:date,location:location,startTime:startTime,endTime:endTime,endTimeNotSet:endNotSet,
     
-    description:description,conclusion:conclusion,followUp:followUp,rewardTJ:document.getElementById('tjCombinedRewardTJ').checked,signatureData:getCroppedCombinedSignatureDataUrl(),
+    description:description,conclusion:conclusion,followUp:followUp,rewardTJ:jenisSurat==='NON_KEDINASAN'?false:document.getElementById('tjCombinedRewardTJ').checked,signatureData:getCroppedCombinedSignatureDataUrl(),
     selfieData:combinedSelfieDataUrl,activityPhotoData:combinedActivityPhotoDataUrl,consent:true};
   const btn=document.getElementById('tjCombinedSubmit');btn.disabled=true;btn.textContent='Mengirim pengajuan...';showLoading(true);
   google.script.run.withSuccessHandler(function(r){
@@ -3230,7 +3232,8 @@ function loadPublicTjSubmissionList(){
   google.script.run.withSuccessHandler(function(list){
     list=list||[];
     const groups=[
-      {key:'KEDINASAN',title:'SUKET KEGIATAN KEDINASAN',icon:'📋',items:list.filter(x=>x.source==='PRESENSI')},
+      {key:'KEDINASAN',title:'SUKET KEGIATAN KEDINASAN',icon:'📋',items:list.filter(x=>x.source==='PRESENSI'&&x.jenisSurat!=='NON_KEDINASAN')},
+      {key:'NON_KEDINASAN',title:'SUKET NON KEDINASAN',icon:'📄',items:list.filter(x=>x.source==='PRESENSI'&&x.jenisSurat==='NON_KEDINASAN')},
       {key:'TURUN_JAGA',title:'SUKET TURUN JAGA',icon:'🌙',items:list.filter(x=>x.source==='MANDIRI'&&String(x.title||'').indexOf('SUKET TURUN JAGA')===0)},
       {key:'GANGGUAN_SISTEM',title:'SUKET GANGGUAN SISTEM',icon:'🛠️',items:list.filter(x=>x.source==='MANDIRI'&&String(x.title||'').indexOf('SUKET GANGGUAN SISTEM')===0)}
     ];
@@ -3393,7 +3396,8 @@ function loadStandaloneSuketAdminV2(){
     google.script.run.withSuccessHandler(function(publicRows){
       publicRows=publicRows||[];
       const groups=[
-        {key:'KEDINASAN',title:'SUKET KEGIATAN KEDINASAN',icon:'📋',items:publicRows.filter(x=>x.source==='PRESENSI')},
+        {key:'KEDINASAN',title:'SUKET KEGIATAN KEDINASAN',icon:'📋',items:publicRows.filter(x=>x.source==='PRESENSI'&&x.jenisSurat!=='NON_KEDINASAN')},
+        {key:'NON_KEDINASAN',title:'SUKET NON KEDINASAN',icon:'📄',items:publicRows.filter(x=>x.source==='PRESENSI'&&x.jenisSurat==='NON_KEDINASAN')},
         {key:'TURUN_JAGA',title:'SUKET TURUN JAGA',icon:'🌙',items:rows.filter(x=>x.jenis==='TURUN_JAGA')},
         {key:'GANGGUAN_SISTEM',title:'SUKET GANGGUAN SISTEM',icon:'🛠️',items:rows.filter(x=>x.jenis==='GANGGUAN_SISTEM')}
       ];
@@ -3441,12 +3445,12 @@ function populateTjAttendanceFilter(){
   // Filter kegiatan lama tidak lagi digunakan; pengelolaan kini dipisah per jenis SUKET.
 }
 function loadAdminSuketType(jenis,force){
-  const ids={KEDINASAN:'tjAdminSuketKedinasan',TURUN_JAGA:'tjAdminSuketTurunJaga',GANGGUAN_SISTEM:'tjAdminSuketGangguanSistem'};
+  const ids={KEDINASAN:'tjAdminSuketKedinasan',NON_KEDINASAN:'tjAdminSuketNonKedinasan',TURUN_JAGA:'tjAdminSuketTurunJaga',GANGGUAN_SISTEM:'tjAdminSuketGangguanSistem'};
   const target=document.getElementById(ids[jenis]);if(!target)return;
   if(target.dataset.loaded==='1'&&!force)return;
   target.innerHTML='<div class="tj-empty">Memuat daftar pengajuan...</div>';
-  if(jenis==='KEDINASAN'){
-    google.script.run.withSuccessHandler(function(data){target.dataset.loaded='1';renderTjAttendanceAdmin(data||[],target);})
+  if(jenis==='KEDINASAN'||jenis==='NON_KEDINASAN'){
+    google.script.run.withSuccessHandler(function(data){target.dataset.loaded='1';const rows=(data||[]).filter(function(a){return jenis==='NON_KEDINASAN'?a.jenisSurat==='NON_KEDINASAN':a.jenisSurat!=='NON_KEDINASAN';});renderTjAttendanceAdmin(rows,target);})
       .withFailureHandler(function(e){target.innerHTML='<div class="tj-empty">'+escapeHtml(e.message||'Gagal memuat pengajuan Kedinasan.')+'</div>';})
       .getTjAttendanceAdmin(adminPassword,'');
     return;
@@ -3467,8 +3471,8 @@ function viewTjAttendance(activityId){
 }
 function loadTjAttendanceList(){
   // Muat ulang kelompok yang sudah pernah dibuka agar status terbaru tampil tanpa mencampur jenis SUKET.
-  ['KEDINASAN','TURUN_JAGA','GANGGUAN_SISTEM'].forEach(function(jenis){
-    const ids={KEDINASAN:'tjAdminSuketKedinasan',TURUN_JAGA:'tjAdminSuketTurunJaga',GANGGUAN_SISTEM:'tjAdminSuketGangguanSistem'};
+  ['KEDINASAN','NON_KEDINASAN','TURUN_JAGA','GANGGUAN_SISTEM'].forEach(function(jenis){
+    const ids={KEDINASAN:'tjAdminSuketKedinasan',NON_KEDINASAN:'tjAdminSuketNonKedinasan',TURUN_JAGA:'tjAdminSuketTurunJaga',GANGGUAN_SISTEM:'tjAdminSuketGangguanSistem'};
     const el=document.getElementById(ids[jenis]);if(el&&el.dataset.loaded==='1')loadAdminSuketType(jenis,true);
   });
 }
@@ -3514,7 +3518,7 @@ function renderTjAttendanceAdmin(data,target){
     const statusOptions=['Menunggu pemeriksaan','Perlu koreksi','Terverifikasi','Disetujui','Dibatalkan'].map(function(s){return '<option'+(a.status===s?' selected':'')+'>'+s+'</option>';}).join('');
     const issued=a.status==='PDF terbit'&&a.suketPdfUrl?'<a class="tj-issued-link" href="'+escapeHtml(a.suketPdfUrl)+'" target="_blank" rel="noopener">Buka / Unduh SUKET PDF ↗</a>':'';
     const issueBtn=a.status==='Disetujui'&&!a.suketPdfUrl?'<button class="button green" onclick="issueTjSuket(\''+escapeHtml(a.id)+'\')">Terbitkan SUKET PDF</button>':'';
-    return '<article class="tj-admin-attendance"><div class="tj-attendance-head"><div><b>'+escapeHtml(a.name)+'</b><small>'+escapeHtml(a.nip||'Tanpa NIP')+' · '+escapeHtml(a.position||'Jabatan belum diisi')+'<br>'+escapeHtml(a.activityTitle)+'<br>Masuk: '+escapeHtml(submitted)+' · ID '+escapeHtml(a.id)+'</small></div><span class="tj-status '+suketStatusClass_(a.status)+'">'+escapeHtml(a.status)+'</span></div><div class="tj-private-links">'+links+'</div>'+issued+'<div class="tj-review-form"><div class="field"><label for="tjStatus_'+sid+'">Status pemeriksaan</label><select id="tjStatus_'+sid+'">'+statusOptions+'</select></div><div class="field"><label for="tjNote_'+sid+'">Catatan admin / koreksi</label><textarea id="tjNote_'+sid+'" placeholder="Catatan bila ada">'+escapeHtml(a.adminNote||'')+'</textarea></div><button class="button primary" onclick="saveTjReview(\''+escapeHtml(a.id)+'\')">Simpan Status</button></div>'+issueBtn+'<button class="button danger" onclick="deleteTjAttendanceUi(\''+escapeHtml(a.id)+'\')">Hapus Presensi Permanen</button>'+'</article>';
+    return '<article class="tj-admin-attendance"><div class="tj-attendance-head"><div><b>'+escapeHtml(a.name)+'</b><small>'+escapeHtml(a.nip||'Tanpa NIP')+' · '+escapeHtml(a.position||'Jabatan belum diisi')+'<br>'+(a.jenisSurat==='NON_KEDINASAN'?'Keperluan: ':'Kegiatan: ')+escapeHtml(a.activityTitle)+'<br>Masuk: '+escapeHtml(submitted)+' · ID '+escapeHtml(a.id)+'</small></div><span class="tj-status '+suketStatusClass_(a.status)+'">'+escapeHtml(a.status)+'</span></div><div class="tj-private-links">'+links+'</div>'+issued+'<div class="tj-review-form"><div class="field"><label for="tjStatus_'+sid+'">Status pemeriksaan</label><select id="tjStatus_'+sid+'">'+statusOptions+'</select></div><div class="field"><label for="tjNote_'+sid+'">Catatan admin / koreksi</label><textarea id="tjNote_'+sid+'" placeholder="Catatan bila ada">'+escapeHtml(a.adminNote||'')+'</textarea></div><button class="button primary" onclick="saveTjReview(\''+escapeHtml(a.id)+'\')">Simpan Status</button></div>'+issueBtn+'<button class="button danger" onclick="deleteTjAttendanceUi(\''+escapeHtml(a.id)+'\')">Hapus Presensi Permanen</button>'+'</article>';
   }).join('');
 }
 function deleteTjAttendanceUi(id){
@@ -3818,14 +3822,27 @@ function removeRekapTJRecord(id){if(!confirm('Hapus catatan Turun Jaga ini?'))re
 
 let standaloneEvidenceDataV2='',standaloneSelfieDataV2='',standaloneActivityDataV2='',standaloneSigInkV2=false,standaloneSigDrawingV2=false;
 function switchSuketJenisV2(){
- const jenis=document.getElementById('suketJenisSelector').value, standalone=jenis!=='KEDINASAN';
- document.getElementById('tjCombinedForm').style.display=standalone?'none':'grid';document.getElementById('suketStandaloneFormV2').style.display=standalone?'grid':'none';
- const info={KEDINASAN:'Menu ini digunakan untuk pengajuan SUKET Kegiatan Kedinasan.',TURUN_JAGA:'Menu ini digunakan untuk pengajuan SUKET pengganti hari libur/Turun Jaga.',GANGGUAN_SISTEM:'Menu ini digunakan untuk pengajuan SUKET terkait gangguan sistem presensi.'};document.getElementById('suketJenisInfoV2').textContent=info[jenis];
- const g=jenis==='GANGGUAN_SISTEM', tj=jenis==='TURUN_JAGA';
- ['suketStandaloneLocationWrapV2','suketStandaloneTitleWrapV2','suketStandaloneConclusionWrapV2','suketStandaloneFollowWrapV2','suketStandaloneSelfieWrapV2','suketStandaloneActivityWrapV2'].forEach(id=>document.getElementById(id).style.display=(g?'none':'block'));document.getElementById('suketStandaloneSignatureWrapV2').style.display='block';document.getElementById('suketStandaloneConsentWrapV2').style.display='block';
- document.getElementById('suketStandaloneIssueWrapV2').style.display=g?'block':'none';document.getElementById('suketStandaloneEvidenceWrapV2').style.display=g?'block':'none';
+ const jenis=document.getElementById('suketJenisSelector').value;
+ const combined=['KEDINASAN','NON_KEDINASAN'].includes(jenis);
+ document.getElementById('tjCombinedForm').style.display=combined?'grid':'none';
+ document.getElementById('suketStandaloneFormV2').style.display=combined?'none':'grid';
+ const info={KEDINASAN:'Untuk pengajuan surat keterangan kegiatan kedinasan dan presensi kegiatan.',NON_KEDINASAN:'Untuk keperluan pribadi/non-kedinasan, termasuk permohonan surat keterangan dispensasi bagi pegawai yang sedang izin dan memperoleh persetujuan dispensasi.',TURUN_JAGA:'Menu ini digunakan untuk pengajuan SUKET pengganti hari libur/Turun Jaga.',GANGGUAN_SISTEM:'Menu ini digunakan untuk pengajuan SUKET terkait gangguan sistem presensi.'};
+ document.getElementById('suketJenisInfoV2').textContent=info[jenis]||'';
+ const non=jenis==='NON_KEDINASAN',label=document.getElementById('tjCombinedTitleLabel'),input=document.getElementById('tjCombinedTitle'),reward=document.getElementById('tjCombinedRewardWrap');
+ if(label)label.innerHTML=(non?'Keperluan':'Nama/judul kegiatan')+' <span class="required-note">(Wajib diisi)</span>';
+ if(input)input.placeholder=non?'Contoh: Keperluan administrasi keluarga / dispensasi selama izin':'Contoh: Pertemuan Koordinasi Lintas Program';
+ if(reward)reward.style.display=non?'none':'block';
+ const heading=document.querySelector('.tj-proposal-panel .tj-panel-heading p');
+ if(heading)heading.textContent=non?'Isi formulir untuk mengajukan SUKET Non Kedinasan. Pengajuan akan diperiksa admin sebelum surat diterbitkan.':'Isi satu formulir. Pengajuan langsung masuk ke daftar dan menunggu verifikasi admin.';
+ const g=jenis==='GANGGUAN_SISTEM',tj=jenis==='TURUN_JAGA';
+ ['suketStandaloneLocationWrapV2','suketStandaloneTitleWrapV2','suketStandaloneConclusionWrapV2','suketStandaloneFollowWrapV2','suketStandaloneSelfieWrapV2','suketStandaloneActivityWrapV2'].forEach(id=>document.getElementById(id).style.display=(g?'none':'block'));
+ document.getElementById('suketStandaloneSignatureWrapV2').style.display='block';
+ document.getElementById('suketStandaloneConsentWrapV2').style.display='block';
+ document.getElementById('suketStandaloneIssueWrapV2').style.display=g?'block':'none';
+ document.getElementById('suketStandaloneEvidenceWrapV2').style.display=g?'block':'none';
  document.getElementById('suketStandaloneNoticeV2').textContent=tj?'Menu ini digunakan untuk pengajuan SUKET pengganti hari libur/Turun Jaga.':'';
- document.getElementById('suketStandaloneSubmitV2').textContent='Kirim';initStandaloneSignatureV2();
+ document.getElementById('suketStandaloneSubmitV2').textContent='Kirim';
+ initStandaloneSignatureV2();
 }
 function loadStandaloneSuketEmployeesV2(){const s=document.getElementById('suketStandaloneEmployeeV2');if(!s||s.dataset.loaded)return;google.script.run.withSuccessHandler(list=>{s.innerHTML='<option value="">— Pilih pegawai —</option>'+(list||[]).map(e=>'<option value="'+escapeHtml(e.key)+'">'+escapeHtml(e.name)+'</option>').join('');s.dataset.loaded='1';}).withFailureHandler(e=>{s.innerHTML='<option value="">Gagal memuat pegawai</option>';showToast(e.message||'Master pegawai gagal dimuat.');}).getEmployeeOptions();}
 function onStandaloneEmployeeChangeV2(){const key=document.getElementById('suketStandaloneEmployeeV2').value,card=document.getElementById('suketStandaloneIdentityV2');card.style.display='none';if(!key)return;google.script.run.withSuccessHandler(e=>{document.getElementById('suketStandaloneNipV2').textContent=e.nip||'Tidak ada NIP';document.getElementById('suketStandalonePositionV2').textContent=e.position||'—';document.getElementById('suketStandaloneRankV2').textContent=e.rank||'—';card.style.display='grid';}).withFailureHandler(e=>showToast(e.message||'Identitas pegawai gagal dimuat.')).getEmployeeDetails(key);}
