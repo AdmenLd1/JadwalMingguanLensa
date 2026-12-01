@@ -1331,6 +1331,17 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
     .quickaccess-heading h2{margin:0;color:#173f4e;font-size:14px;font-weight:800;letter-spacing:-.2px}
     .quickaccess-heading p{margin:4px 0 0;color:#788b91;font-size:10px}
     .quickaccess-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .quickaccess-btn{
+      display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:54px;
+      padding:9px 12px;border:1px solid #e2ebe8;border-radius:10px;
+      background:#f8fbfa;color:#244957;text-align:left;box-shadow:none;
+      cursor:pointer;transition:background .16s,border-color .16s,transform .16s
+    }
+    .quickaccess-btn:hover{transform:translateY(-1px);border-color:#b8d8cd;background:#eff7f2}
+    .quickaccess-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:8px;background:#e3f1ed;color:#087f78}
+    .quickaccess-icon svg{width:19px;height:19px;stroke:currentColor}
+    .quickaccess-label{color:#254957;font-size:11px;font-weight:750;line-height:1.35}
+    .quickaccess-arrow{margin-left:auto;color:#5c9480;font-size:17px;font-weight:600}
     .quickaccess-item,.quickaccess-bar a,.quickaccess-bar button{
       min-height:52px;border:1px solid #e1ebea;border-radius:10px;background:#f8fbfa;
       color:#244957;box-shadow:none;transition:background .16s,border-color .16s,transform .16s
