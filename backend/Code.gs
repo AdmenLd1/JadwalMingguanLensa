@@ -1083,7 +1083,7 @@ const TJ_ATTENDANCE_HEADERS = [
   'TANDA_TANGAN_FILE_ID','DOKUMENTASI_FILE_ID','WAKTU_KIRIM','STATUS',
   'CATATAN_ADMIN','DIPERIKSA_OLEH','WAKTU_DIPERIKSA','DISETUJUI_OLEH',
   'WAKTU_DISETUJUI','SUKET_DOC_ID','SUKET_PDF_ID','SUKET_PDF_URL','DIPERBARUI_PADA','TOKEN_AKSES_HASH',
-  'FOTO_SELFIE_FILE_ID','FOTO_KEGIATAN_FILE_ID','KESIMPULAN','RENCANA_TINDAK_LANJUT','REWARD_TJ'
+  'FOTO_SELFIE_FILE_ID','FOTO_KEGIATAN_FILE_ID','KESIMPULAN','RENCANA_TINDAK_LANJUT','REWARD_TJ','JENIS_SURAT'
 ];
 const TJ_QUICK_ACCESS_HEADERS = ['ID','NAMA_MENU','TUJUAN','IKON','URUTAN','AKTIF','JENIS'];
 const TJ_AUDIT_HEADERS = ['WAKTU','ADMIN','TINDAKAN','OBJEK_ID','DETAIL'];
@@ -1561,7 +1561,9 @@ function submitCombinedTjSuket(data) {
   const personInCharge = String(data.personInCharge || '').trim();
   const conclusion = String(data.conclusion || '').trim();
   const followUp = String(data.followUp || '').trim();
-  const rewardTJ = data.rewardTJ === true || String(data.rewardTJ).toLowerCase() === 'true';
+  const jenisSurat = String(data.jenisSurat || 'KEDINASAN').toUpperCase();
+  if (!['KEDINASAN','NON_KEDINASAN'].includes(jenisSurat)) throw new Error('Jenis surat tidak dikenali.');
+  const rewardTJ = jenisSurat === 'NON_KEDINASAN' ? false : (data.rewardTJ === true || String(data.rewardTJ).toLowerCase() === 'true');
   if (!title || !location) throw new Error('Nama/judul kegiatan dan lokasi wajib diisi.');
   if (!conclusion) throw new Error('Kesimpulan wajib diisi.');
   if (!followUp) throw new Error('Rencana tindak lanjut wajib diisi.');
@@ -1590,7 +1592,7 @@ function submitCombinedTjSuket(data) {
     signatureFileId = saveImageDataUrl_(signature,folders.signatures,'TTD_'+stamp+'_'+safeName,true);
     if (String(data.selfieData || '').trim()) selfieFileId = saveImageDataUrl_(data.selfieData,folders.photos,'SELFIE_TIMESTAMP_'+stamp+'_'+safeName,false);
     if (String(data.activityPhotoData || '').trim()) activityPhotoFileId = saveImageDataUrl_(data.activityPhotoData,folders.photos,'FOTO_KEGIATAN_'+stamp+'_'+safeName,false);
-    const row = [attendanceId,activityId,title,employee.key,employee.name,employee.nip,employee.agency,employee.gender,'',employee.phone,employee.position,employee.rank,signatureFileId,activityPhotoFileId,now,'Menunggu pemeriksaan','','','','','','','','',now,'',selfieFileId,activityPhotoFileId,conclusion,followUp,rewardTJ?'YA':'TIDAK'];
+    const row = [attendanceId,activityId,title,employee.key,employee.name,employee.nip,employee.agency,employee.gender,'',employee.phone,employee.position,employee.rank,signatureFileId,activityPhotoFileId,now,'Menunggu pemeriksaan','','','','','','','','',now,'',selfieFileId,activityPhotoFileId,conclusion,followUp,rewardTJ?'YA':'TIDAK',jenisSurat];
     // Pastikan kolom reward tersedia pada sheet lama tanpa mengubah kolom terdahulu.
     if (attendance.getLastColumn() < TJ_ATTENDANCE_HEADERS.length) attendance.getRange(1,TJ_ATTENDANCE_HEADERS.length).setValue('REWARD_TJ');
     attendance.appendRow(row);
@@ -1612,7 +1614,7 @@ function submitCombinedTjSuket(data) {
 /** Daftar status sederhana tanpa kode privat; PDF hanya dapat diminta untuk ID pengajuan yang telah disetujui/terbit. */
 function getPublicTjSubmissionList() {
   const sheet=getTjAttendanceSheet_();let rows=[];
-  if(sheet.getLastRow()>=2)rows=sheet.getRange(2,1,sheet.getLastRow()-1,TJ_ATTENDANCE_HEADERS.length).getValues().map(function(r){return {id:String(r[0]||''),name:String(r[4]||''),title:String(r[2]||''),submittedAt:r[14] instanceof Date?Utilities.formatDate(r[14],'Asia/Jakarta','dd MMM yyyy HH:mm')+' WIB':String(r[14]||''),status:String(r[15]||'Menunggu pemeriksaan'),note:String(r[16]||''),pdfReady:String(r[15]||'')==='PDF terbit'&&!!r[22],pdfUrl:String(r[23]||''),source:'PRESENSI'};});
+  if(sheet.getLastRow()>=2)rows=sheet.getRange(2,1,sheet.getLastRow()-1,TJ_ATTENDANCE_HEADERS.length).getValues().map(function(r){return {id:String(r[0]||''),name:String(r[4]||''),title:String(r[2]||''),submittedAt:r[14] instanceof Date?Utilities.formatDate(r[14],'Asia/Jakarta','dd MMM yyyy HH:mm')+' WIB':String(r[14]||''),status:String(r[15]||'Menunggu pemeriksaan'),note:String(r[16]||''),pdfReady:String(r[15]||'')==='PDF terbit'&&!!r[22],pdfUrl:String(r[23]||''),jenisSurat:String(r[31]||'KEDINASAN'),source:'PRESENSI'};});
   const standalone=getStandaloneSuketSheetV2_();if(standalone.getLastRow()>=2)rows=rows.concat(standalone.getRange(2,1,standalone.getLastRow()-1,26).getValues().map(function(r){return {id:String(r[0]||''),name:String(r[3]||''),title:(String(r[1])==='TURUN_JAGA'?'SUKET TURUN JAGA':'SUKET GANGGUAN SISTEM')+' — '+String(r[8]||r[12]||''),submittedAt:r[20] instanceof Date?Utilities.formatDate(r[20],'Asia/Jakarta','dd MMM yyyy HH:mm')+' WIB':String(r[20]||''),status:String(r[16]||''),note:String(r[25]||''),pdfReady:String(r[16])==='PDF terbit'&&!!r[19],pdfUrl:String(r[19]||''),source:'MANDIRI'};}));
   return rows.sort(function(a,b){return String(b.submittedAt).localeCompare(String(a.submittedAt));});
 }
@@ -1670,13 +1672,13 @@ function getMyTjSuketPdfData(attendanceId, accessToken) {
 function attendanceRowToAdminObject_(r) {
   function driveUrl(id) { return id ? 'https://drive.google.com/open?id=' + encodeURIComponent(String(id)) : ''; }
   return {
-    id:String(r[0] || ''), activityId:String(r[1] || ''), activityTitle:String(r[2] || ''), employeeKey:String(r[3] || ''),
+    id:String(r[0] || ''), activityId:String(r[1] || ''), activityTitle:String(r[2] || ''), jenisSurat:String(r[31] || 'KEDINASAN'), employeeKey:String(r[3] || ''),
     name:String(r[4] || ''), nip:String(r[5] || ''), agency:String(r[6] || ''), gender:String(r[7] || ''), email:String(r[8] || ''),
     phone:String(r[9] || ''), position:String(r[10] || ''), rank:String(r[11] || ''), signatureFileId:String(r[12] || ''), photoFileId:String(r[13] || ''),
     signatureUrl:driveUrl(r[12]), photoUrl:driveUrl(r[13]), submittedAt:r[14] instanceof Date ? r[14].toISOString() : String(r[14] || ''),
     status:String(r[15] || 'Menunggu pemeriksaan'), adminNote:String(r[16] || ''), checkedBy:String(r[17] || ''), checkedAt:r[18] instanceof Date ? r[18].toISOString() : String(r[18] || ''),
     approvedBy:String(r[19] || ''), approvedAt:r[20] instanceof Date ? r[20].toISOString() : String(r[20] || ''), suketDocId:String(r[21] || ''), suketPdfId:String(r[22] || ''), suketPdfUrl:String(r[23] || ''), updatedAt:r[24] instanceof Date ? r[24].toISOString() : String(r[24] || ''),
-    selfieFileId:String(r[26] || ''), activityPhotoFileId:String(r[27] || ''), conclusion:String(r[28] || ''), followUp:String(r[29] || '')
+    selfieFileId:String(r[26] || ''), activityPhotoFileId:String(r[27] || ''), conclusion:String(r[28] || ''), followUp:String(r[29] || ''), jenisSurat:String(r[31] || 'KEDINASAN')
   };
 }
 function getTjAttendanceAdmin(password, activityId) {
@@ -1710,6 +1712,15 @@ function updateTjAttendanceStatus(password, attendanceId, newStatus, note) {
   sheet.getRange(entry.rowNumber,1,1,TJ_ATTENDANCE_HEADERS.length).setValues([row]);
   logTjAudit_('Ubah status presensi', attendanceId, status + ' | ' + row[16]);
   return {success:true,message:'Status presensi diperbarui menjadi ' + status + '.'};
+}
+
+function getNonKedinasanSuketTemplateFile_() {
+  const id = String(PropertiesService.getScriptProperties().getProperty('SUKET_NON_KEDINASAN_TEMPLATE_ID') || '').trim();
+  if (!id) throw new Error('Template SUKET Non Kedinasan belum diatur. Tambahkan Script Property SUKET_NON_KEDINASAN_TEMPLATE_ID berisi ID Google Dokumen template.');
+  let file;
+  try { file = DriveApp.getFileById(id); } catch (e) { throw new Error('Template SUKET Non Kedinasan tidak dapat dibuka. Periksa ID pada Script Property SUKET_NON_KEDINASAN_TEMPLATE_ID.'); }
+  if (file.getMimeType() !== MimeType.GOOGLE_DOCS && file.getMimeType() !== 'application/vnd.google-apps.document') throw new Error('Template SUKET Non Kedinasan harus berupa Google Dokumen.');
+  return file;
 }
 
 function getNativeSuketTemplateFile_() {
@@ -2031,11 +2042,11 @@ function generateSuketPdf(password, attendanceId) {
   if (entry.item.suketPdfId && entry.item.suketPdfUrl && entry.item.status === 'PDF terbit') return {success:true,message:'SUKET ini sudah pernah diterbitkan.',pdfUrl:entry.item.suketPdfUrl};
   const activityFound = getTjActivityById_(entry.item.activityId);
   if (!activityFound) throw new Error('Data kegiatan tidak ditemukan.');
-  const template = getNativeSuketTemplateFile_();
+  const template = entry.item.jenisSurat === 'NON_KEDINASAN' ? getNonKedinasanSuketTemplateFile_() : getNativeSuketTemplateFile_();
   const folders = getTjFolders_();
   const safeName = entry.item.name.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,70);
   const dateStamp = Utilities.formatDate(new Date(),'Asia/Jakarta','yyyyMMdd');
-  const docCopy = template.makeCopy('DRAF SUKET TJ - ' + safeName + ' - ' + dateStamp, folders.docs);
+  const docCopy = template.makeCopy((entry.item.jenisSurat === 'NON_KEDINASAN' ? 'DRAF SUKET NON KEDINASAN - ' : 'DRAF SUKET TJ - ') + safeName + ' - ' + dateStamp, folders.docs);
   let pdfFile = null;
   try {
     const doc = DocumentApp.openById(docCopy.getId());
@@ -2058,6 +2069,11 @@ function generateSuketPdf(password, attendanceId) {
     replaceTemplateText_(body, '(di isi nama instansi)', entry.item.agency || 'UPT Puskesmas Lendah I');
     replaceTemplateText_(body, '(di isi hari dan tanggal kegiatan)', humanDate);
     replaceTemplateText_(body, '(di judul event/kegiatan                              )', activity.title);
+    if (entry.item.jenisSurat === 'NON_KEDINASAN') {
+      replaceTemplateText_(body, '(diisi keperluan)', activity.title);
+      replaceTemplateText_(body, '(keperluan)', activity.title);
+      replaceTemplateText_(body, '(nama/judul kegiatan)', activity.title);
+    }
     replaceTemplateText_(body, '(di judul event/kegiatan)', activity.title);
     replaceTemplateText_(body, '(di lokasi kegiatan)', activity.location);
     replaceTemplateText_(body, '(tgl kegiatan)', humanDate);
@@ -2089,7 +2105,7 @@ function generateSuketPdf(password, attendanceId) {
     });
     // Template asli tidak diubah; dokumen kerja dan PDF disimpan sebagai salinan terpisah.
     doc.saveAndClose();
-    const pdfBlob = DriveApp.getFileById(docCopy.getId()).getAs(MimeType.PDF).setName('SUKET_TJ_' + safeName + '_' + dateStamp + '.pdf');
+    const pdfBlob = DriveApp.getFileById(docCopy.getId()).getAs(MimeType.PDF).setName((entry.item.jenisSurat === 'NON_KEDINASAN' ? 'SUKET_NON_KEDINASAN_' : 'SUKET_TJ_') + safeName + '_' + dateStamp + '.pdf');
     pdfFile = folders.pdfs.createFile(pdfBlob);
     pdfFile.setDescription('Laporan Kegiatan SUKET final — akses terbatas. Diterbitkan setelah persetujuan admin.');
     const sheet = getTjAttendanceSheet_();
