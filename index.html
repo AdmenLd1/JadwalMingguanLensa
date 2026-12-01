@@ -1485,7 +1485,6 @@ footer{background:linear-gradient(110deg,#007f87,#00aeb8 48%,#00a83b);box-shadow
         <h2>⚡ Akses Cepat</h2>
         <p>Menu penting untuk membuka layanan yang sering digunakan.</p>
       </div>
-      <button class="button secondary quick-manage" onclick="openQuickAccessManager()">⚙ Kelola</button>
     </div>
     <div class="quickaccess-bar" id="quickAccessBar">
       <div class="quickaccess-loading">Memuat Akses Cepat...</div>
@@ -2935,11 +2934,10 @@ function loadQuickAccess() {
 }
 function renderQuickAccessBar() {
   const target=document.getElementById('quickAccessBar');
-  const managed=quickAccessMenus.map(function(item){
-    return '<button type="button" class="quickaccess-btn" data-qid="'+escapeHtml(item.id)+'" onclick="openQuickAccessDestination(this.dataset.qid)"><span class="quickaccess-icon">'+quickIcon(item.icon)+'</span><span class="quickaccess-label">'+escapeHtml(item.title)+'</span><span class="quickaccess-arrow">→</span></button>';
-  }).join('');
-  const standalone='<button type="button" class="quickaccess-btn" onclick="openRekapCutiApp()"><span class="quickaccess-icon">📅</span><span class="quickaccess-label">REKAP CUTI</span><span class="quickaccess-arrow">→</span></button><button type="button" class="quickaccess-btn" onclick="openRekapTJApp()"><span class="quickaccess-icon">🪙</span><span class="quickaccess-label">REKAP TURUN JAGA</span><span class="quickaccess-arrow">→</span></button>';
-  target.innerHTML=managed+standalone;
+  target.innerHTML =
+    '<button type="button" class="quickaccess-btn" onclick="openPresensiModule()"><span class="quickaccess-icon">'+lensaIcon('clipboard')+'</span><span class="quickaccess-label">SUKET</span><span class="quickaccess-arrow">→</span></button>'+
+    '<button type="button" class="quickaccess-btn" onclick="openRekapCutiApp()"><span class="quickaccess-icon">'+lensaIcon('calendar')+'</span><span class="quickaccess-label">REKAP CUTI</span><span class="quickaccess-arrow">→</span></button>'+
+    '<button type="button" class="quickaccess-btn" onclick="openRekapTJApp()"><span class="quickaccess-icon">'+lensaIcon('users')+'</span><span class="quickaccess-label">REKAP TURUN JAGA</span><span class="quickaccess-arrow">→</span></button>';
 }
 function openQuickAccessDestination(id) {
   const item=quickAccessMenus.find(function(x){return String(x.id)===String(id);});
