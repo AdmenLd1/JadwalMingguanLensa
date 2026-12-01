@@ -1792,7 +1792,7 @@ function findSuketActivityTable_(body) {
       const cells = [];
       for (let c = 0; c < row.getNumCells(); c++) cells.push(String(row.getCell(c).getText() || '').toLowerCase().replace(/\s+/g, ' ').trim());
       const joined = cells.join(' | ');
-      if (joined.indexOf('hari/tanggal') !== -1 && joined.indexOf('kegiatan') !== -1 && joined.indexOf('lokasi') !== -1 && joined.indexOf('dokumentasi') !== -1) {
+      if (joined.indexOf('hari/tanggal') !== -1 && (joined.indexOf('kegiatan') !== -1 || joined.indexOf('keperluan') !== -1) && joined.indexOf('lokasi') !== -1 && joined.indexOf('dokumentasi') !== -1) {
         return {table:table, headerRow:r, dataRow:r + 1};
       }
     }
