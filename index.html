@@ -2032,9 +2032,20 @@ const icons = {
   link:'🔗'
 };
 
+let loadingWatchdogTimer = null;
 function showLoading(show){
-  document.getElementById('loading')
-    .classList.toggle('show',show);
+  const layer=document.getElementById('loading');
+  if(!layer)return;
+  layer.classList.toggle('show',!!show);
+  if(loadingWatchdogTimer){clearTimeout(loadingWatchdogTimer);loadingWatchdogTimer=null;}
+  if(show){
+    loadingWatchdogTimer=setTimeout(function(){
+      layer.classList.remove('show');
+      loadingWatchdogTimer=null;
+      if(window.JADWAL_DEMO_MODE)showToast('Mode pratinjau aktif. Beberapa fitur menggunakan data contoh.');
+      else showToast('Proses terlalu lama. Silakan coba muat ulang bagian ini.');
+    },12000);
+  }
 }
 
 function showToast(message){
