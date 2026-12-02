@@ -18,12 +18,13 @@ const agendas=[
 {id:'AGD-DEMO-02',title:'Lokakarya Mini Lintas Sektor Tribulan IV',date:'2026-12-03',time:'09:00',location:'Wilayah Kerja Puskesmas Lendah I',description:'Pertemuan koordinasi lintas sektor.'},
 {id:'AGD-DEMO-03',title:'Evaluasi Capaian Program',date:'2026-12-07',time:'10:00',location:'Aula Puskesmas Lendah I',description:'Pembahasan capaian dan tindak lanjut program.'}
 ];
-function result(method){
+function result(method,args){
 if(method==='getMenus'||method==='getAllMenus')return menus;
 if(method==='getQuickAccessMenus'||method==='getAllQuickAccessMenus')return quick;
 if(method==='getLatestAgendas'||method==='getAllAgendas')return agendas;
 if(method==='getAnnouncement'||method==='getAnnouncementAdmin')return {id:'ANN-DEMO',active:true,text:'MODE PRATINJAU — Data yang tampil merupakan data contoh untuk pemeriksaan tampilan dan alur aplikasi.'};
-if(/checkAdmin|validateAdmin|verifyAdmin/i.test(method))return false;
+if(method==='checkAdmin')return !!(args && String(args[0]||'').trim());
+if(/validateAdmin|verifyAdmin/i.test(method))return false;
 if(/^(get|list|load|fetch|search|find|read|check|is|validate|verify)/i.test(method))return [];
 return {success:true,message:'Simulasi berhasil. Perubahan belum disimpan.'};
 }
@@ -33,8 +34,8 @@ if(p==='withSuccessHandler')return fn=>(ok=fn,run);
 if(p==='withFailureHandler')return fn=>(fail=fn,run);
 if(typeof p==='symbol')return undefined;
 return function(){
-const method=String(p),onOk=ok,onFail=fail;ok=null;fail=null;
-setTimeout(()=>{try{if(typeof onOk==='function')onOk(result(method));}catch(e){if(typeof onFail==='function')onFail(e);else console.warn('[DEMO]',method,e);}},80);
+const method=String(p),args=Array.prototype.slice.call(arguments),onOk=ok,onFail=fail;ok=null;fail=null;
+setTimeout(()=>{try{if(typeof onOk==='function')onOk(result(method,args));}catch(e){if(typeof onFail==='function')onFail(e);else console.warn('[DEMO]',method,e);}},80);
 };
 }});
 window.google=window.google||{};window.google.script=window.google.script||{};window.google.script.run=run;
