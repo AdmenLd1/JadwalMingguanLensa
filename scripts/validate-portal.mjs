@@ -8,7 +8,7 @@ function check(name, condition) {
   else console.log('PASS:', name);
 }
 
-const inlineScripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1])
   .filter(source => source.trim());
 
@@ -24,8 +24,8 @@ check('Service launcher exists', html.includes('id="serviceLauncher"'));
 check('All primary navigation routes exist', ['home','agenda','suket','presensi','cuti','turunjaga'].every(key => html.includes("lensaNavigate('" + key + "')")));
 check('Existing SUKET and attendance handlers remain', ['submitCombinedTjForm','submitStandaloneSuketV2Client','openPresensiModule'].every(name => html.includes('function ' + name + '(')));
 check('Existing leave and night-duty modules remain', ['openRekapCutiApp','openRekapTJApp','closeRekapCutiApp','closeRekapTJApp'].every(name => html.includes('function ' + name + '(')));
-check('Announcement shortcut restores home before scrolling', html.includes('function focusAnnouncement(){\\n  if(typeof lensaCloseOtherModules'));
+check('Announcement shortcut restores home before scrolling', html.includes("function focusAnnouncement(){\n  if(typeof lensaCloseOtherModules"));
 
 const failed = checks.filter(item => !item.passed);
-console.log('\\n' + (checks.length - failed.length) + '/' + checks.length + ' checks passed.');
+console.log('\n' + (checks.length - failed.length) + '/' + checks.length + ' checks passed.');
 if (failed.length) process.exit(1);
