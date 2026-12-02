@@ -1479,6 +1479,14 @@ input:focus,textarea:focus,select:focus{border-color:#009e99;box-shadow:0 0 0 3p
 .home-grid .home-panel:nth-child(2){order:1}
 @media(max-width:1050px){.home-grid .home-panel:nth-child(1){order:2}.home-grid .home-panel:nth-child(2){order:1}}
 
+
+/* Sidebar collapse and UAT banner */
+.lensa-sidebar,.lensa-topbar,.page{transition:width .22s ease,left .22s ease,margin-left .22s ease}.lensa-collapse-trigger{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid #e2eaea;border-radius:9px;background:#fff;color:#31515b;cursor:pointer}.lensa-top-left{display:flex;align-items:center;gap:10px}.lensa-nav-icon{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center}.lensa-nav-icon svg,.lensa-collapse-trigger svg,.lensa-mobile-trigger svg,.uat-banner svg,.module-topbar svg,.panel-symbol svg,.manage-agenda-btn svg{width:18px;height:18px;stroke-width:1.9}
+body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding-right:11px}body.lensa-sidebar-collapsed .lensa-brand{justify-content:center;padding:3px 0 22px}body.lensa-sidebar-collapsed .lensa-brand>div:last-child,body.lensa-sidebar-collapsed .lensa-nav-label,body.lensa-sidebar-collapsed .lensa-sidebar-foot{display:none}body.lensa-sidebar-collapsed .lensa-nav-btn{justify-content:center;padding:10px 7px;font-size:0;gap:0}body.lensa-sidebar-collapsed .lensa-nav-icon{width:24px;height:24px}body.lensa-sidebar-collapsed .lensa-topbar{left:76px}body.lensa-sidebar-collapsed .page{margin-left:76px}
+.uat-banner{display:flex;align-items:center;gap:14px;margin:15px 0;padding:15px 18px;border:1px solid transparent;border-radius:15px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#00a7c4,#00a878,#a6d83c,#00a7c4) border-box;background-size:100% 100%,260% 100%;animation:uatGlow 9s linear infinite;box-shadow:0 7px 24px rgba(0,145,155,.10)}.uat-banner-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e9f8f6;color:#078b83}.uat-banner-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.uat-banner-copy strong{font-size:12px;color:#143d4c}.uat-banner-copy small{font-size:10px;line-height:1.55;color:#617a82}.uat-status{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:#eaf8f0;color:#147447;font-size:9px;font-weight:900;white-space:nowrap}.uat-status-dot{width:8px;height:8px;border-radius:50%;background:#18ad67;animation:pulse 1.6s ease-in-out infinite}@keyframes uatGlow{to{background-position:0 0,260% 0}}
+.home-agenda-grid{display:block;margin-top:15px}.home-agenda-panel{width:100%}.agenda-module-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:15px}.agenda-module-grid .home-panel{min-width:0}.agenda-module-title{margin:4px 0;color:#102f40;font-size:24px}.agenda-module-subtitle{margin:0;color:#71838a;font-size:12px}.module-eyebrow{font-size:10px;font-weight:900;letter-spacing:1px;color:#087f7a}
+@media(max-width:760px){.lensa-collapse-trigger{display:none}body.lensa-sidebar-collapsed .lensa-sidebar{width:min(285px,84vw);padding:22px 15px 18px}body.lensa-sidebar-collapsed .lensa-brand>div:last-child,body.lensa-sidebar-collapsed .lensa-nav-label,body.lensa-sidebar-collapsed .lensa-sidebar-foot{display:block}body.lensa-sidebar-collapsed .lensa-nav-btn{justify-content:flex-start;padding:10px 12px;font-size:12px;gap:12px}body.lensa-sidebar-collapsed .lensa-topbar{left:0}body.lensa-sidebar-collapsed .page{margin:0}.uat-banner{align-items:flex-start;flex-wrap:wrap;padding:13px}.uat-banner-copy{flex-basis:calc(100% - 60px)}.uat-status{margin-left:56px}.agenda-module-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.uat-banner,.uat-status-dot{animation:none!important}}
 </style>
 <style id="suket-lensa-v2-style">.tj-submission-list{display:grid;gap:8px}.tj-activity-card{padding:12px 14px!important;margin:0!important;border-radius:12px!important}.tj-activity-card h4{margin:0 0 5px!important}.tj-activity-card p{margin:5px 0!important}.tj-activity-meta{gap:7px!important;margin:4px 0!important;font-size:12px!important}#suketStandaloneFormV2{margin-top:8px}
 .suket-type-groups{display:grid;gap:12px}.suket-type-box{border:1px solid #cfe7ed;border-radius:16px;background:linear-gradient(135deg,#fff 0%,#f7fcfd 100%);overflow:hidden;box-shadow:0 5px 18px rgba(20,100,120,.06)}.suket-type-box>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 17px;cursor:pointer;user-select:none}.suket-type-box>summary::-webkit-details-marker{display:none}.suket-type-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#e8f7f8;font-size:20px;flex:0 0 40px}.suket-type-heading{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.suket-type-heading b{font-size:14px;color:#164354}.suket-type-heading small{font-size:12px;color:#718991}.suket-type-chevron{font-size:22px;color:#278e9e;transition:transform .2s}.suket-type-box[open] .suket-type-chevron{transform:rotate(180deg)}.suket-type-content{padding:0 14px 14px}.suket-type-content .tj-submission-list{display:grid;gap:9px}.tj-submission-item{padding:12px 14px!important;border:1px solid #e0edf0!important;background:#fff}.suket-admin-type-groups .tj-submission-item{padding:7px 10px!important;margin:0!important;border-radius:11px!important}.suket-admin-type-groups .tj-submission-item>p{margin:2px 0!important;line-height:1.3}.suket-admin-type-groups .tj-submission-item .tj-activity-meta{gap:3px 10px;line-height:1.25}.suket-admin-type-groups .suket-item-top{gap:5px}.suket-admin-type-groups .tj-submission-item .button{margin-top:4px!important;padding:6px 10px!important;min-height:30px}.suket-item-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.suket-item-top>b{font-size:14px}.tj-submission-item>p{margin:6px 0!important}.tj-submission-item .tj-activity-meta{display:flex;flex-wrap:wrap;justify-content:space-between;color:#718991}.tj-submission-item .button{display:inline-flex;margin-top:8px;text-decoration:none}.suket-admin-type-groups{margin-top:10px}.suket-admin-type-groups .tj-empty{margin-bottom:10px}
@@ -1597,6 +1605,7 @@ input:focus,textarea:focus,select:focus{border-color:#009e99;box-shadow:0 0 0 3p
 }
 </style>
 
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
 <body>
@@ -1604,33 +1613,19 @@ input:focus,textarea:focus,select:focus{border-color:#009e99;box-shadow:0 0 0 3p
 <aside class="lensa-sidebar" id="lensaSidebar" aria-label="Navigasi utama">
 <div class="lensa-brand"><div class="lensa-brand-mark">L</div><div><div class="lensa-brand-name">LENSA PORTAL</div><div class="lensa-brand-sub">Puskesmas Lendah I</div></div></div>
 <div class="lensa-nav-label">MENU UTAMA</div><nav class="lensa-nav">
-<button type="button" class="lensa-nav-btn active" data-lensa-nav="home" onclick="lensaNavigate('home')"><span class="lensa-nav-icon">⌂</span>Beranda</button>
-<button type="button" class="lensa-nav-btn" data-lensa-nav="agenda" onclick="lensaNavigate('agenda')"><span class="lensa-nav-icon">▦</span>Jadwal & Agenda</button>
-<button type="button" class="lensa-nav-btn" data-lensa-nav="suket" onclick="lensaNavigate('suket')"><span class="lensa-nav-icon">▤</span>Layanan SUKET</button>
-<button type="button" class="lensa-nav-btn" data-lensa-nav="presensi" onclick="lensaNavigate('presensi')"><span class="lensa-nav-icon">✓</span>Presensi Kegiatan</button>
-<button type="button" class="lensa-nav-btn" data-lensa-nav="cuti" onclick="lensaNavigate('cuti')"><span class="lensa-nav-icon">◷</span>Cuti Pegawai</button>
-<button type="button" class="lensa-nav-btn" data-lensa-nav="turunjaga" onclick="lensaNavigate('turunjaga')"><span class="lensa-nav-icon">☾</span>Rekap Turun Jaga</button></nav>
-<div class="lensa-nav-label">PENGELOLAAN</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon">⚙</span>Kelola Portal</button></nav>
+<button type="button" class="lensa-nav-btn active" data-lensa-nav="home" onclick="lensaNavigate('home')"><span class="lensa-nav-icon"><i data-lucide="house"></i></span>Beranda</button>
+<button type="button" class="lensa-nav-btn" data-lensa-nav="agenda" onclick="lensaNavigate('agenda')"><span class="lensa-nav-icon"><i data-lucide="calendar-days"></i></span>Jadwal & Agenda</button>
+<button type="button" class="lensa-nav-btn" data-lensa-nav="suket" onclick="lensaNavigate('suket')"><span class="lensa-nav-icon"><i data-lucide="file-check-2"></i></span>Layanan SUKET</button>
+<button type="button" class="lensa-nav-btn" data-lensa-nav="cuti" onclick="lensaNavigate('cuti')"><span class="lensa-nav-icon"><i data-lucide="calendar-check"></i></span>Rekap Cuti</button>
+<button type="button" class="lensa-nav-btn" data-lensa-nav="turunjaga" onclick="lensaNavigate('turunjaga')"><span class="lensa-nav-icon"><i data-lucide="moon-star"></i></span>Rekap Turun Jaga</button></nav>
+<div class="lensa-nav-label">PENGELOLAAN</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon"><i data-lucide="settings-2"></i></span>Kelola Portal</button></nav>
 <div class="lensa-sidebar-foot">LENSA.ID · Employee Service Portal<br>UPT Puskesmas Lendah I</div></aside>
 <div class="lensa-drawer-backdrop" onclick="closeLensaDrawer()" aria-hidden="true"></div>
-<header class="lensa-topbar"><div class="lensa-top-left"><button class="lensa-mobile-trigger" type="button" onclick="toggleLensaDrawer()" aria-label="Buka navigasi" aria-expanded="false">☰</button><div><div class="lensa-top-title">Employee Service Portal</div><div class="lensa-top-sub">Pusat layanan dan informasi pegawai</div></div></div>
+<header class="lensa-topbar"><div class="lensa-top-left"><button class="lensa-collapse-trigger" type="button" onclick="toggleLensaSidebar()" aria-label="Ciutkan navigasi" aria-expanded="true"><i data-lucide="panel-left-close"></i></button><button class="lensa-mobile-trigger" type="button" onclick="toggleLensaDrawer()" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button><div><div class="lensa-top-title">Employee Service Portal</div><div class="lensa-top-sub">Pusat layanan dan informasi pegawai</div></div></div>
 <div class="lensa-top-actions"><button type="button" class="lensa-top-btn" onclick="focusAnnouncement()">Pengumuman</button><button type="button" class="lensa-top-btn primary" onclick="openAdmin()">Admin</button></div></header>
 <div class="page">
 
   <section class="hero" id="homeHero">
-
-    <div class="top-actions">
-      <button class="top-pill" onclick="focusAnnouncement()">
-        <span>📢</span>
-        <span>Pengumuman</span>
-        <span class="dot"></span>
-      </button>
-
-      <button class="top-pill" onclick="openAdmin()">
-        <span class="gear">⚙</span>
-        <span>Kelola Menu</span>
-      </button>
-    </div>
 
     <div class="logo">
       <img
@@ -1649,14 +1644,12 @@ input:focus,textarea:focus,select:focus{border-color:#009e99;box-shadow:0 0 0 3p
 
     <div class="hero-wave"></div>
   </section>
+<section class="uat-banner" id="uatBanner" role="status" aria-label="Informasi status pengembangan"><span class="uat-banner-icon"><i data-lucide="flask-conical"></i></span><span class="uat-banner-copy"><strong>Aplikasi dalam tahap pengembangan</strong><small>Saat ini memasuki tahap UAT (User Acceptance Testing). Mohon bantu uji fungsi dan laporkan apabila menemukan kendala.</small></span><span class="uat-status"><span class="uat-status-dot"></span> UAT BERLANGSUNG</span></section>
+<!-- RUNNING TEXT PENGUMUMAN -->
+  
 
-
-  <!-- RUNNING TEXT PENGUMUMAN -->
-  <section class="service-launcher" id="serviceLauncher" aria-label="Akses layanan utama"><div class="service-launcher-head"><div><h2 class="service-launcher-title">Layanan Pegawai</h2><p class="service-launcher-sub">Pilih layanan yang ingin Anda gunakan.</p></div></div><div class="service-launcher-grid">
-<button class="service-tile" type="button" onclick="lensaNavigate('suket')"><span class="service-tile-icon">▤</span><span><strong>Pengajuan SUKET</strong><small>Kedinasan dan non-kedinasan</small></span></button>
-<button class="service-tile" type="button" onclick="lensaNavigate('presensi')"><span class="service-tile-icon">✓</span><span><strong>Presensi Kegiatan</strong><small>Presensi dan status pengajuan</small></span></button>
-<button class="service-tile" type="button" onclick="lensaNavigate('cuti')"><span class="service-tile-icon">◷</span><span><strong>Informasi Cuti</strong><small>Saldo dan riwayat cuti</small></span></button>
-<button class="service-tile" type="button" onclick="lensaNavigate('turunjaga')"><span class="service-tile-icon">☾</span><span><strong>Rekap Turun Jaga</strong><small>Pencatatan dan riwayat</small></span></button></div></section>
+  <div id="updated" style="display:none" aria-hidden="true"></div><div id="quickAccessBar" style="display:none" aria-hidden="true"></div>
+<section class="home-grid home-agenda-grid" id="homeGrid"><div class="home-panel home-agenda-panel"><div class="panel-heading"><div><h2 class="panel-title">Papan Agenda</h2><p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaList"><div class="agenda-empty">Memuat agenda...</div></div></div></section>
 <section class="announcement" id="announcementBox">
 
     <div class="announcement-head">
@@ -1697,53 +1690,7 @@ input:focus,textarea:focus,select:focus{border-color:#009e99;box-shadow:0 0 0 3p
     </div>
   </section>
 
-  <!-- AKSES CEPAT: modul baru tanpa meninggalkan Web App utama -->
-  <section class="quickaccess-section" id="quickAccessSection">
-    <div class="quickaccess-heading">
-      <div>
-        <h2>Akses Cepat</h2>
-        <p>Menu penting untuk membuka layanan yang sering digunakan.</p>
-      </div>
-    </div>
-    <div class="quickaccess-bar" id="quickAccessBar">
-      <div class="quickaccess-loading">Memuat Akses Cepat...</div>
-    </div>
-  </section>
-
-
-  <div class="updated" id="updated" data-home-updated="true">
-    Memuat menu...
-  </div>
-
-
-  <section class="home-grid" id="homeGrid">
-    <div class="home-panel">
-      <div class="panel-heading">
-        <div>
-          <h2 class="panel-title">Menu Jadwal & Akses</h2>
-          <p class="panel-subtitle">Pilih menu untuk membuka dokumen atau tautan.</p>
-        </div>
-        <div class="panel-symbol">🔗</div>
-      </div>
-      <main class="menus" id="menus"></main>
-    </div>
-
-    <div class="home-panel">
-      <div class="panel-heading">
-        <div>
-          <h2 class="panel-title">Agenda Terbaru</h2>
-          <p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p>
-        </div>
-        <button class="button secondary manage-agenda-btn" onclick="openAgendaManager()">✎ Kelola</button>
-      </div>
-      <div class="agenda-list" id="agendaList">
-        <div class="agenda-empty">Memuat agenda...</div>
-      </div>
-    </div>
-  </section>
-
-
-  <footer id="homeFooter">
+<footer id="homeFooter">
     <div class="footer-icon">📅</div>
     <div class="footer-title">
       JADWAL_LENSA.ID • PUSKESMAS LENDAH I 2026 V.2
@@ -1753,7 +1700,9 @@ input:focus,textarea:focus,select:focus{border-color:#009e99;box-shadow:0 0 0 3p
     </div>
   </footer>
 
-  <!-- MODUL INTERNAL PRESENSI & SUKET TURUN JAGA -->
+<section class="agenda-module" id="agendaModule" style="display:none"><div class="module-topbar"><div><div class="module-eyebrow">PUSAT INFORMASI PEGAWAI</div><h2 class="agenda-module-title">Jadwal & Agenda</h2><p class="agenda-module-subtitle">Akses dokumen jadwal, tautan kerja, dan agenda kegiatan.</p></div><button class="button secondary" onclick="lensaNavigate('home')"><i data-lucide="house"></i> Beranda</button></div><div class="agenda-module-grid"><section class="home-panel"><div class="panel-heading"><div><h3 class="panel-title">Dokumen & Akses Jadwal</h3><p class="panel-subtitle">Pilih dokumen atau tautan yang tersedia.</p></div><span class="panel-symbol"><i data-lucide="folder-open"></i></span></div><main class="menus" id="menus"></main></section><section class="home-panel"><div class="panel-heading"><div><h3 class="panel-title">Daftar Agenda</h3><p class="panel-subtitle">Agenda kegiatan yang dikelola melalui portal.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaModuleList"></div></section></div></section>
+
+<!-- MODUL INTERNAL PRESENSI & SUKET TURUN JAGA -->
   <section class="presensi-module" id="presensiModule" style="display:none">
     <div class="module-topbar">
       <button class="button secondary" onclick="closePresensiModule()">⌂ Beranda</button>
@@ -2439,46 +2388,13 @@ function loadMenus(){
 }
 
 function renderMenus(data){
-
-  const container=document.getElementById('menus');
-
-  if(!data || !data.length){
-
-    container.innerHTML =
-      '<div class="empty">Belum ada button yang aktif.</div>';
-
-    return;
-  }
-
+  const container=document.getElementById('menus');if(!container)return;
+  if(!data||!data.length){container.innerHTML='<div class="empty">Belum ada dokumen atau tautan aktif.</div>';return;}
   container.innerHTML=data.map(function(item){
-
-    return `
-      <a
-        class="menu"
-        href="${escapeHtml(item.link)}"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        <span class="menu-icon">
-          ${icons[item.icon] || '🔗'}
-        </span>
-
-        <span class="menu-title">
-          ${escapeHtml(item.title)}
-        </span>
-
-        <span class="arrow">→</span>
-
-      </a>
-    `;
-
+    return '<a class="menu" href="'+escapeHtml(item.link)+'" target="_blank" rel="noopener noreferrer"><span class="menu-icon"><i data-lucide="file-text"></i></span><span class="menu-title">'+escapeHtml(item.title)+'</span><span class="arrow"><i data-lucide="arrow-up-right"></i></span></a>';
   }).join('');
+  refreshLensaIcons();
 }
-
-
-// =====================================================
-// RUNNING TEXT
-// =====================================================
 
 function loadAnnouncement(){
 
@@ -2512,14 +2428,7 @@ function loadAnnouncement(){
     .getAnnouncement();
 }
 
-function focusAnnouncement(){
-  if(typeof lensaCloseOtherModules==='function')lensaCloseOtherModules();
-  ['homeHero','serviceLauncher','announcementBox','updated','quickAccessSection','homeGrid','homeFooter'].forEach(function(id){showHomeSection(id,true);});
-  if(typeof setLensaNavActive==='function')setLensaNavActive('home');
-  closeLensaDrawer();
-  const target=document.getElementById('announcementBox');
-  if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'center'});},60);
-}
+function focusAnnouncement(){lensaNavigate('home');const e=document.getElementById('announcementBox');if(e)setTimeout(function(){e.scrollIntoView({behavior:'smooth',block:'center'});},100);}
 
 
 // =====================================================
@@ -2982,18 +2891,8 @@ function renderAgendaDetails(item) {
 }
 
 function renderAgendas(data) {
-  const list = document.getElementById('agendaList');
-  if (!data || !data.length) {
-    list.innerHTML = '<div class="agenda-empty">Belum ada agenda aktif. Agenda yang ditambahkan admin akan tampil di sini.</div>';
-    return;
-  }
-  list.innerHTML = data.map(function(item) {
-    const d = formatAgendaDate(item.date);
-    const meta = [];
-    if (item.time) meta.push('🕒 ' + escapeHtml(formatAgendaTime(item.time)));
-    if (item.location) meta.push('📍 ' + escapeHtml(item.location));
-    return '<article class="agenda-card"><div class="agenda-top"><div class="agenda-date"><span class="agenda-day">' + escapeHtml(d.day) + '</span><span class="agenda-month">' + escapeHtml(d.month) + '</span></div><div class="agenda-info"><div class="agenda-title">' + escapeHtml(item.title) + '</div><div class="agenda-meta"><span>📅 ' + escapeHtml(d.full) + '</span>' + meta.map(function(m){return '<span>'+m+'</span>';}).join('') + '</div></div></div>' + renderAgendaDetails(item) + '</article>';
-  }).join('');
+  const markup=(!data||!data.length)?'<div class="agenda-empty">Belum ada agenda aktif. Agenda yang ditambahkan admin akan tampil di sini.</div>':data.map(function(item){const d=formatAgendaDate(item.date),meta=[];if(item.time)meta.push('🕒 '+escapeHtml(formatAgendaTime(item.time)));if(item.location)meta.push('📍 '+escapeHtml(item.location));return '<article class="agenda-card"><div class="agenda-top"><div class="agenda-date"><span class="agenda-day">'+escapeHtml(d.day)+'</span><span class="agenda-month">'+escapeHtml(d.month)+'</span></div><div class="agenda-info"><div class="agenda-title">'+escapeHtml(item.title)+'</div><div class="agenda-meta"><span>📅 '+escapeHtml(d.full)+'</span>'+meta.map(function(m){return '<span>'+m+'</span>';}).join('')+'</div></div></div>'+renderAgendaDetails(item)+'</article>';}).join('');
+  ['agendaList','agendaModuleList'].forEach(function(id){const e=document.getElementById(id);if(e)e.innerHTML=markup;});
 }
 
 function openAgendaManager() {
@@ -3227,20 +3126,8 @@ function removeQuickAccess(id){
 }
 
 function showHomeSection(id,show){const el=document.getElementById(id);if(el)el.style.display=show?'':'none';}
-function openPresensiModule(){
-  ['homeHero','serviceLauncher','announcementBox','updated','quickAccessSection','homeGrid','homeFooter'].forEach(function(id){showHomeSection(id,false);});
-  document.getElementById('presensiModule').style.display='block';
-  document.getElementById('tjAttendanceFormPanel').style.display='none';
-  document.getElementById('tjAdminPanel').style.display='none';
-  selectedTjActivity=null; selectedTjEmployee=null; tjPhotoDataUrl='';
-  window.scrollTo({top:0,behavior:'smooth'}); loadPresensiActivities(); loadCombinedEmployeeOptions(); loadStandaloneSuketEmployeesV2();initStandaloneSignatureV2(); switchSuketJenisV2(); loadPublicTjSubmissionList(); setTimeout(initCombinedSignature,150);
-}
-function closePresensiModule(){
-  document.getElementById('presensiModule').style.display='none';
-  ['homeHero','serviceLauncher','announcementBox','updated','quickAccessSection','homeGrid','homeFooter'].forEach(function(id){showHomeSection(id,true);});
-  document.getElementById('tjAttendanceFormPanel').style.display='none'; document.getElementById('tjAdminPanel').style.display='none';
-  window.scrollTo({top:0,behavior:'smooth'}); loadMenus();loadAnnouncement();loadAgendas();loadQuickAccess(); if(typeof setLensaNavActive==='function')setLensaNavActive('home');
-}
+function openPresensiModule(){setLensaPrimaryView('module');document.getElementById('presensiModule').style.display='block';document.getElementById('tjAttendanceFormPanel').style.display='none';document.getElementById('tjAdminPanel').style.display='none';selectedTjActivity=null;selectedTjEmployee=null;tjPhotoDataUrl='';window.scrollTo({top:0,behavior:'smooth'});loadPresensiActivities();loadCombinedEmployeeOptions();loadStandaloneSuketEmployeesV2();initStandaloneSignatureV2();switchSuketJenisV2();loadPublicTjSubmissionList();setTimeout(initCombinedSignature,150);}
+function closePresensiModule(){document.getElementById('presensiModule').style.display='none';setLensaPrimaryView('home');document.getElementById('tjAttendanceFormPanel').style.display='none';document.getElementById('tjAdminPanel').style.display='none';window.scrollTo({top:0,behavior:'smooth'});loadAnnouncement();loadAgendas();if(typeof setLensaPrimaryView==='function')setLensaPrimaryView('home');if(typeof setLensaNavActive==='function')setLensaNavActive('home');}
 
 let combinedEmployee=null, combinedSelfieDataUrl='', combinedActivityPhotoDataUrl='', combinedSigDrawing=false, combinedSigInk=false;
 function loadCombinedEmployeeOptions(){const sel=document.getElementById('tjCombinedEmployee');if(!sel||sel.dataset.loaded==='1')return;google.script.run.withSuccessHandler(function(list){list=list||[];sel.innerHTML='<option value="">— Pilih nama pegawai —</option>'+list.map(function(e){return '<option value="'+escapeHtml(e.key)+'">'+escapeHtml(e.name)+'</option>';}).join('');sel.dataset.loaded='1';}).withFailureHandler(function(e){sel.innerHTML='<option value="">Gagal memuat pegawai</option>';showToast(e.message||'Master pegawai gagal dimuat.');}).getEmployeeOptions();}
@@ -3709,7 +3596,7 @@ function openRekapCutiApp() {
 function closeRekapCutiApp() {
   document.getElementById('rekapCutiApp').style.display = 'none';
   document.body.style.overflow = '';
-  window.scrollTo(0,0); if(typeof setLensaNavActive==='function')setLensaNavActive('home');
+  window.scrollTo(0,0); if(typeof setLensaPrimaryView==='function')setLensaPrimaryView('home'); if(typeof setLensaNavActive==='function')setLensaNavActive('home');
 }
 function showRekapCutiHome() {
   document.getElementById('rcHome').style.display = 'block';
@@ -3923,7 +3810,7 @@ function resetRekapCutiBalanceForm(){
 // ===== REKAP TURUN JAGA =====
 let rtjCategory='PNS',rtjRoster=[],rtjEmployee=null,rtjRecords=[];
 function openRekapTJApp(){document.getElementById('rekapTJApp').style.display='block';document.body.style.overflow='hidden';showRekapTJRoster();}
-function closeRekapTJApp(){document.getElementById('rekapTJApp').style.display='none';document.body.style.overflow='';if(typeof setLensaNavActive==='function')setLensaNavActive('home');}
+function closeRekapTJApp(){document.getElementById('rekapTJApp').style.display='none';document.body.style.overflow='';if(typeof setLensaPrimaryView==='function')setLensaPrimaryView('home');if(typeof setLensaNavActive==='function')setLensaNavActive('home');}
 function showRekapTJRoster(){document.getElementById('rtjRosterView').style.display='block';document.getElementById('rtjDetailView').style.display='none';rtjEmployee=null;loadRekapTJRoster();}
 function backRekapTJRoster(){showRekapTJRoster();}
 function loadRekapTJRoster(){const box=document.getElementById('rtjRosterList');box.textContent='Memuat daftar pegawai...';const cats=['PNS','PPPK','PPPK_PARUH_WAKTU','BLUD'];let all=[],pending=cats.length,errors=[];cats.forEach(function(c){google.script.run.withSuccessHandler(function(list){all=all.concat((list||[]).map(e=>({key:e.key,category:c,name:e.name})));if(--pending===0){rtjRoster=all.sort((a,b)=>a.name.localeCompare(b.name,'id'));renderRekapTJRoster(rtjRoster);}}).withFailureHandler(function(e){errors.push(e.message||'Gagal memuat '+c);if(--pending===0){rtjRoster=all.sort((a,b)=>a.name.localeCompare(b.name,'id'));renderRekapTJRoster(rtjRoster);if(!all.length)box.textContent=errors.join('; ');}}).getRekapTJRoster(c);});}
@@ -4034,12 +3921,13 @@ function submitStandaloneSuketV2Client(){
 
 function toggleLensaDrawer(){document.body.classList.toggle('lensa-drawer-open');const b=document.querySelector('.lensa-mobile-trigger');if(b)b.setAttribute('aria-expanded',document.body.classList.contains('lensa-drawer-open')?'true':'false');}
 function closeLensaDrawer(){document.body.classList.remove('lensa-drawer-open');const b=document.querySelector('.lensa-mobile-trigger');if(b)b.setAttribute('aria-expanded','false');}
-function setLensaNavActive(key){document.querySelectorAll('[data-lensa-nav]').forEach(function(b){const active=b.getAttribute('data-lensa-nav')===key;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
-function lensaCloseOtherModules(){const p=document.getElementById('presensiModule');if(p&&p.style.display!=='none')closePresensiModule();const c=document.getElementById('rekapCutiApp');if(c&&c.style.display!=='none')closeRekapCutiApp();const t=document.getElementById('rekapTJApp');if(t&&t.style.display!=='none')closeRekapTJApp();}
-function lensaNavigate(key){closeLensaDrawer();if(key==='home'||key==='agenda'){lensaCloseOtherModules();['homeHero','serviceLauncher','announcementBox','updated','quickAccessSection','homeGrid','homeFooter'].forEach(function(id){const el=document.getElementById(id);if(el)el.style.display='';});setLensaNavActive(key==='agenda'?'agenda':'home');if(key==='agenda')setTimeout(function(){const el=document.getElementById('homeGrid');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);else window.scrollTo({top:0,behavior:'smooth'});return;}
-if(key==='suket'||key==='presensi'){lensaCloseOtherModules();const selector=document.getElementById('suketJenisSelector');if(selector)selector.value='KEDINASAN';openPresensiModule();setLensaNavActive(key);if(key==='presensi')setTimeout(function(){const el=document.getElementById('tjCombinedFormHeading');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},120);return;}
-if(key==='cuti'){lensaCloseOtherModules();openRekapCutiApp();setLensaNavActive(key);return;}
-if(key==='turunjaga'){lensaCloseOtherModules();openRekapTJApp();setLensaNavActive(key);return;}}
+function toggleLensaSidebar(){if(window.matchMedia('(max-width:760px)').matches){toggleLensaDrawer();return;}const c=document.body.classList.toggle('lensa-sidebar-collapsed'),b=document.querySelector('.lensa-collapse-trigger');if(b){b.setAttribute('aria-expanded',c?'false':'true');b.setAttribute('aria-label',c?'Perluas navigasi':'Ciutkan navigasi');const i=b.querySelector('i');if(i)i.setAttribute('data-lucide',c?'panel-left-open':'panel-left-close');}refreshLensaIcons();}
+function refreshLensaIcons(){if(window.lucide&&typeof window.lucide.createIcons==='function')window.lucide.createIcons();}
+document.addEventListener('DOMContentLoaded',refreshLensaIcons);
+function setLensaNavActive(key){document.querySelectorAll('[data-lensa-nav]').forEach(function(b){const a=b.getAttribute('data-lensa-nav')===key;b.classList.toggle('active',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+function setLensaPrimaryView(view){const home=view==='home';['homeHero','uatBanner','announcementBox','homeGrid','homeFooter'].forEach(function(id){const e=document.getElementById(id);if(e)e.style.display=home?'':'none';});const a=document.getElementById('agendaModule');if(a)a.style.display=view==='agenda'?'block':'none';const p=document.getElementById('presensiModule');if(p&&view!=='module')p.style.display='none';}
+function lensaCloseOtherModules(){const p=document.getElementById('presensiModule');if(p&&p.style.display!=='none')p.style.display='none';const c=document.getElementById('rekapCutiApp');if(c&&c.style.display!=='none'){c.style.display='none';document.body.style.overflow='';}const t=document.getElementById('rekapTJApp');if(t&&t.style.display!=='none'){t.style.display='none';document.body.style.overflow='';}}
+function lensaNavigate(key){closeLensaDrawer();lensaCloseOtherModules();if(key==='home'){setLensaPrimaryView('home');setLensaNavActive('home');window.scrollTo({top:0,behavior:'smooth'});return;}if(key==='agenda'){setLensaPrimaryView('agenda');setLensaNavActive('agenda');loadMenus();loadAgendas();window.scrollTo({top:0,behavior:'smooth'});return;}setLensaPrimaryView('module');if(key==='suket'){const s=document.getElementById('suketJenisSelector');if(s)s.value='KEDINASAN';openPresensiModule();setLensaNavActive('suket');return;}if(key==='cuti'){openRekapCutiApp();setLensaNavActive('cuti');return;}if(key==='turunjaga'){openRekapTJApp();setLensaNavActive('turunjaga');return;}}
 
 </script>
 

@@ -11,20 +11,22 @@ function check(name, condition) {
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1])
   .filter(source => source.trim());
-
 let scriptsParse = inlineScripts.length > 0;
 for (const source of inlineScripts) {
   try { new Function(source); }
   catch (error) { scriptsParse = false; console.error(error); }
 }
 check('Inline JavaScript parses', scriptsParse);
-check('Responsive sidebar exists', html.includes('id="lensaSidebar"') && html.includes('function toggleLensaDrawer()'));
+check('Responsive sidebar and desktop collapse exist', html.includes('id="lensaSidebar"') && html.includes('function toggleLensaSidebar()') && html.includes('lensa-sidebar-collapsed'));
 check('Mobile drawer backdrop exists', html.includes('class="lensa-drawer-backdrop"'));
-check('Service launcher exists', html.includes('id="serviceLauncher"'));
-check('All primary navigation routes exist', ['home','agenda','suket','presensi','cuti','turunjaga'].every(key => html.includes("lensaNavigate('" + key + "')")));
+check('UAT status banner is present', html.includes('id="uatBanner"') && html.includes('User Acceptance Testing'));
+check('Legacy home launchers removed', !html.includes('id="serviceLauncher"') && !html.includes('id="quickAccessSection"'));
+check('Home agenda board and separate agenda module exist', html.includes('id="agendaList"') && html.includes('id="agendaModule"') && html.includes('id="agendaModuleList"'));
+check('Primary navigation routes are present', ['home','agenda','suket','cuti','turunjaga'].every(key => html.includes("lensaNavigate('" + key + "')")));
+check('Presensi is integrated without a separate navigation route', !html.includes('data-lensa-nav="presensi"') && html.includes('id="presensiModule"'));
 check('Existing SUKET and attendance handlers remain', ['submitCombinedTjForm','submitStandaloneSuketV2Client','openPresensiModule'].every(name => html.includes('function ' + name + '(')));
 check('Existing leave and night-duty modules remain', ['openRekapCutiApp','openRekapTJApp','closeRekapCutiApp','closeRekapTJApp'].every(name => html.includes('function ' + name + '(')));
-check('Announcement shortcut restores home before scrolling', html.includes("function focusAnnouncement(){\n  if(typeof lensaCloseOtherModules"));
+check('Lucide icon system is included', html.includes('lucide.min.js') && html.includes('data-lucide='));
 
 const failed = checks.filter(item => !item.passed);
 console.log('\n' + (checks.length - failed.length) + '/' + checks.length + ' checks passed.');
