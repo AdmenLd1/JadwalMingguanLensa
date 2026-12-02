@@ -1603,6 +1603,14 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   .presensi-module .tj-review-form .actions .button{flex:1 1 130px}
   .presensi-module .tj-attendance-head{gap:7px!important}
 }
+
+/* Konsistensi navigasi: tombol kembali/beranda selalu berada di sisi kiri. */
+.module-topbar{justify-content:flex-start!important;align-items:center!important}
+.module-topbar>.button{order:-1;flex:0 0 auto}
+.rtj-top,.rc-header{display:flex;align-items:center;justify-content:flex-start!important;gap:12px}
+.rtj-top>span,.rc-header .rc-brand{margin-left:auto}
+.lensa-top-actions{margin-left:auto}
+@media(max-width:760px){.module-topbar{align-items:flex-start!important;flex-direction:column}.module-topbar>.button{order:-1}.rtj-top,.rc-header{flex-wrap:wrap}.rtj-top>span,.rc-header .rc-brand{margin-left:auto}}
 </style>
 
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
@@ -1618,11 +1626,11 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
 <button type="button" class="lensa-nav-btn" data-lensa-nav="suket" onclick="lensaNavigate('suket')"><span class="lensa-nav-icon"><i data-lucide="file-check-2"></i></span>Layanan SUKET</button>
 <button type="button" class="lensa-nav-btn" data-lensa-nav="cuti" onclick="lensaNavigate('cuti')"><span class="lensa-nav-icon"><i data-lucide="calendar-check"></i></span>Rekap Cuti</button>
 <button type="button" class="lensa-nav-btn" data-lensa-nav="turunjaga" onclick="lensaNavigate('turunjaga')"><span class="lensa-nav-icon"><i data-lucide="moon-star"></i></span>Rekap Turun Jaga</button></nav>
-<div class="lensa-nav-label">PENGELOLAAN</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon"><i data-lucide="settings-2"></i></span>Kelola Portal</button></nav>
+<div class="lensa-nav-label">ADMINISTRASI</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" data-lensa-admin="true" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon"><i data-lucide="shield-check"></i></span>Panel Administrasi</button></nav>
 <div class="lensa-sidebar-foot">LENSA.ID · Employee Service Portal<br>UPT Puskesmas Lendah I</div></aside>
 <div class="lensa-drawer-backdrop" onclick="closeLensaDrawer()" aria-hidden="true"></div>
 <header class="lensa-topbar"><div class="lensa-top-left"><button class="lensa-collapse-trigger" type="button" onclick="toggleLensaSidebar()" aria-label="Ciutkan navigasi" aria-expanded="true"><i data-lucide="panel-left-close"></i></button><button class="lensa-mobile-trigger" type="button" onclick="toggleLensaDrawer()" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button><div><div class="lensa-top-title">Employee Service Portal</div><div class="lensa-top-sub">Pusat layanan dan informasi pegawai</div></div></div>
-<div class="lensa-top-actions"><button type="button" class="lensa-top-btn" onclick="focusAnnouncement()">Pengumuman</button><button type="button" class="lensa-top-btn primary" onclick="openAdmin()">Admin</button></div></header>
+<div class="lensa-top-actions"><button type="button" class="lensa-top-btn" onclick="focusAnnouncement()">Pengumuman</button></div></header>
 <div class="page">
 
   <section class="hero" id="homeHero">
@@ -1649,7 +1657,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   
 
   <div id="updated" style="display:none" aria-hidden="true"></div><div id="quickAccessBar" style="display:none" aria-hidden="true"></div>
-<section class="home-grid home-agenda-grid" id="homeGrid"><div class="home-panel home-agenda-panel"><div class="panel-heading"><div><h2 class="panel-title">Papan Agenda</h2><p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaList"><div class="agenda-empty">Memuat agenda...</div></div></div></section>
+<section class="home-grid home-agenda-grid" id="homeGrid"><div class="home-panel home-agenda-panel"><div class="panel-heading"><div><h2 class="panel-title">Papan Agenda</h2><p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p></div></div><div class="agenda-list" id="agendaList"><div class="agenda-empty">Memuat agenda...</div></div></div></section>
 <section class="announcement" id="announcementBox">
 
     <div class="announcement-head">
@@ -1707,7 +1715,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
     <div class="module-topbar">
       <button class="button secondary" onclick="closePresensiModule()">⌂ Beranda</button>
       <div class="module-top-actions">
-        <button class="button secondary" onclick="openPresensiAdmin()">🔐 Menu Admin</button>
+        
       </div>
     </div>
 
@@ -2018,6 +2026,9 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
         </button>
         <button class="button secondary" onclick="openQuickAccessManager()">
           ⚡ Akses Cepat
+        </button>
+        <button class="button secondary" onclick="openSuketAdminFromPortal()">
+          🔐 Administrasi SUKET
         </button>
       </div>
 
@@ -3428,6 +3439,11 @@ function loadStandaloneSuketAdminV2(){
 }
 function approveIssueStandaloneSuketV2(id,jenis){if(!confirm('Setujui pengajuan dan terbitkan PDF sekarang?'))return;showLoading(true);google.script.run.withSuccessHandler(r=>{showLoading(false);showToast(r.message||'SUKET diterbitkan.');loadAdminSuketType(jenis,true);loadPublicTjSubmissionList();if(r.pdfUrl)window.open(r.pdfUrl,'_blank');}).withFailureHandler(e=>{showLoading(false);showToast(e.message||'Gagal menerbitkan SUKET.');}).approveAndIssueStandaloneSuketV2(adminPassword,id);}
 function closePresensiAdmin(){document.getElementById('tjAdminPanel').style.display='none';}
+function openSuketAdminFromPortal(){
+  closeAdmin();
+  lensaNavigate('suket');
+  window.setTimeout(function(){openPresensiAdmin();},120);
+}
 function loadTjAdminActivities(){
   showLoading(true);
   google.script.run.withSuccessHandler(function(data){
