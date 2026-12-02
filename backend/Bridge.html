@@ -1,19 +1,57 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jadwal Mingguan Bridge</title></head><body><script>
-(function(){
-  "use strict";
-  var ALLOWED_PARENT="https://admenld1.github.io";
-  var BRIDGE_TOKEN="JML-2026-7f3a91c2";
-  window.top.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"READY"},ALLOWED_PARENT);
-  window.addEventListener("message",function(event){
-    if(event.source!==window.top || event.origin!==ALLOWED_PARENT)return;
-    var req=event.data||{};if(req.channel!=="JADWAL_MINGGUAN_BRIDGE" || req.token!==BRIDGE_TOKEN || req.type!=="CALL")return;
-    var id=String(req.id||"");
-    google.script.run.withSuccessHandler(function(result){
-      window.top.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"RESULT",id:id,success:true,result:result},ALLOWED_PARENT);
-    }).withFailureHandler(function(err){
-      window.top.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"RESULT",id:id,success:false,error:err&&err.message?err.message:String(err||"Kesalahan server")},ALLOWED_PARENT);
-    }).dispatchClientCall(String(req.method||""),Array.isArray(req.args)?req.args:[]);
-  });
-})();
-</script></body></html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jadwal Mingguan Bridge</title>
+  <style>
+    body{font:14px Arial,sans-serif;background:#f4f8fc;color:#18324b;margin:0;padding:24px}
+    .panel{max-width:560px;margin:30px auto;background:#fff;border:1px solid #dce7f1;border-radius:14px;padding:24px;box-shadow:0 8px 28px #17324b12}
+    h2{font-size:18px;margin:0 0 12px}.state{padding:12px;border-radius:8px;background:#fff4d8;color:#76520a}
+    p{line-height:1.5;color:#526579}.small{font-size:12px;color:#718096}
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>Jadwal Mingguan — Bridge Backend</h2>
+    <div class="state" id="state">Halaman Bridge berhasil dimuat. Menunggu koneksi dari website…</div>
+    <p id="detail">Jika pesan ini terlihat, deployment Apps Script sedang menyajikan file Bridge.html.</p>
+    <div class="small">Jangan tutup halaman ini saat sedang melakukan pengujian koneksi.</div>
+  </div>
+  <script>
+  (function(){
+    "use strict";
+    var ALLOWED_PARENT="https://admenld1.github.io";
+    var BRIDGE_TOKEN="JML-2026-7f3a91c2";
+    var state=document.getElementById("state");
+    var detail=document.getElementById("detail");
+    function report(type,payload){
+      window.top.postMessage(Object.assign({
+        channel:"JADWAL_MINGGUAN_BRIDGE",
+        token:BRIDGE_TOKEN,
+        type:type
+      },payload||{}),ALLOWED_PARENT);
+    }
+    report("READY");
+    window.addEventListener("message",function(event){
+      if(event.origin!==ALLOWED_PARENT)return;
+      var req=event.data||{};
+      if(req.channel!=="JADWAL_MINGGUAN_BRIDGE" || req.token!==BRIDGE_TOKEN || req.type!=="CALL")return;
+      var id=String(req.id||"");
+      state.textContent="Permintaan diterima: "+String(req.method||"");
+      detail.textContent="Sedang memproses permintaan ke Apps Script.";
+      google.script.run.withSuccessHandler(function(result){
+        state.textContent="Koneksi backend berhasil.";
+        detail.textContent="Permintaan "+String(req.method||"")+" berhasil diproses.";
+        report("RESULT",{id:id,success:true,result:result});
+      }).withFailureHandler(function(err){
+        var message=err&&err.message?err.message:String(err||"Kesalahan server");
+        state.textContent="Backend mengembalikan kesalahan.";
+        detail.textContent=message;
+        report("RESULT",{id:id,success:false,error:message});
+      }).dispatchClientCall(String(req.method||""),Array.isArray(req.args)?req.args:[]);
+    });
+  })();
+  </script>
+</body>
+</html>
