@@ -1704,12 +1704,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
 
 <!-- MODUL INTERNAL PRESENSI & SUKET TURUN JAGA -->
   <section class="presensi-module" id="presensiModule" style="display:none">
-    <div class="module-topbar">
-      <button class="button secondary" onclick="closePresensiModule()">⌂ Beranda</button>
-      <div class="module-top-actions">
-        <button class="button secondary" onclick="openPresensiAdmin()">🔐 Menu Admin</button>
-      </div>
-    </div>
+    
 
     <section class="presensi-hero">
       <div class="presensi-hero-icon">📝</div>
@@ -2010,15 +2005,10 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
           ＋ Tambah Button
         </button>
 
-        <button class="button secondary" onclick="editAnnouncement()">
-          📢 Pengumuman
-        </button>
-        <button class="button secondary" onclick="openAgendaManager()">
-          🗓️ Kelola Agenda
-        </button>
-        <button class="button secondary" onclick="openQuickAccessManager()">
-          ⚡ Akses Cepat
-        </button>
+        <button class="button secondary" onclick="editAnnouncement()"><i data-lucide="megaphone"></i> Pengumuman</button>
+        <button class="button secondary" onclick="openPresensiAdmin()"><i data-lucide="clipboard-check"></i> Admin SUKET & Presensi</button>
+        <button class="button secondary" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola Agenda</button>
+        <button class="button secondary" onclick="openQuickAccessManager()"><i data-lucide="zap"></i> Kelola Akses Cepat</button>
       </div>
 
       <div class="admin-list" id="adminList"></div>
