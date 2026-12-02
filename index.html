@@ -1649,7 +1649,8 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
 <!-- RUNNING TEXT PENGUMUMAN -->
   
 
-  <section class="home-grid home-agenda-grid" id="homeGrid"><div class="home-panel home-agenda-panel"><div class="panel-heading"><div><h2 class="panel-title">Papan Agenda</h2><p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaList"><div class="agenda-empty">Memuat agenda...</div></div></div></section>
+  <div id="updated" style="display:none" aria-hidden="true"></div>
+<section class="home-grid home-agenda-grid" id="homeGrid"><div class="home-panel home-agenda-panel"><div class="panel-heading"><div><h2 class="panel-title">Papan Agenda</h2><p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaList"><div class="agenda-empty">Memuat agenda...</div></div></div></section>
 <section class="announcement" id="announcementBox">
 
     <div class="announcement-head">
@@ -3956,6 +3957,7 @@ function toggleLensaDrawer(){document.body.classList.toggle('lensa-drawer-open')
 function closeLensaDrawer(){document.body.classList.remove('lensa-drawer-open');const b=document.querySelector('.lensa-mobile-trigger');if(b)b.setAttribute('aria-expanded','false');}
 function toggleLensaSidebar(){if(window.matchMedia('(max-width:760px)').matches){toggleLensaDrawer();return;}const c=document.body.classList.toggle('lensa-sidebar-collapsed'),b=document.querySelector('.lensa-collapse-trigger');if(b){b.setAttribute('aria-expanded',c?'false':'true');b.setAttribute('aria-label',c?'Perluas navigasi':'Ciutkan navigasi');const i=b.querySelector('i');if(i)i.setAttribute('data-lucide',c?'panel-left-open':'panel-left-close');}refreshLensaIcons();}
 function refreshLensaIcons(){if(window.lucide&&typeof window.lucide.createIcons==='function')window.lucide.createIcons();}
+document.addEventListener('DOMContentLoaded',refreshLensaIcons);
 function setLensaNavActive(key){document.querySelectorAll('[data-lensa-nav]').forEach(function(b){const a=b.getAttribute('data-lensa-nav')===key;b.classList.toggle('active',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
 function setLensaPrimaryView(view){const home=view==='home';['homeHero','uatBanner','announcementBox','homeGrid','homeFooter'].forEach(function(id){const e=document.getElementById(id);if(e)e.style.display=home?'':'none';});const a=document.getElementById('agendaModule');if(a)a.style.display=view==='agenda'?'block':'none';const p=document.getElementById('presensiModule');if(p&&view!=='module')p.style.display='none';}
 function lensaCloseOtherModules(){const p=document.getElementById('presensiModule');if(p&&p.style.display!=='none')p.style.display='none';const c=document.getElementById('rekapCutiApp');if(c&&c.style.display!=='none'){c.style.display='none';document.body.style.overflow='';}const t=document.getElementById('rekapTJApp');if(t&&t.style.display!=='none'){t.style.display='none';document.body.style.overflow='';}}
