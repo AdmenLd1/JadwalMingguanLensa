@@ -62,6 +62,6 @@ test('mobile: drawer opens, closes and navigation remains accessible', async ({ 
   await page.locator('[data-lensa-nav="agenda"]').click();
   await expect(page.locator('#agendaModule')).toBeVisible();
   await expect(page.locator('#menus')).toBeVisible();
-  await expect(page.locator('.lensa-drawer-backdrop')).toBeHidden();
+  await expect(page.locator('body')).not.toHaveClass(/lensa-drawer-open/);
   expect(pageErrors).toEqual([]);
 });
