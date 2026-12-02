@@ -16,3 +16,9 @@ jobs:
           node-version: 20
       - name: Validate portal JavaScript and navigation
         run: node scripts/validate-portal.mjs
+      - name: Install Playwright
+        run: |
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser smoke tests
+        run: npx playwright test
