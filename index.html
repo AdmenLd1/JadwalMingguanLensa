@@ -2344,7 +2344,9 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   window.addEventListener('message',function(event){
     var data = event.data || {};
     if(data.channel !== CHANNEL || data.token !== BRIDGE_TOKEN)return;
-    if(event.origin !== 'https://script.google.com' && !/\.googleusercontent\.com$/i.test(event.origin))return;
+    // Apps Script HtmlService dapat mengirim postMessage dari sandbox dengan
+    // event.origin "null". Validasi kanal + token; jangan menolak READY hanya
+    // karena origin sandbox Google tidak diekspos browser.
     if(data.type === 'READY'){ready=true;flushQueue();return;}
     if(data.type !== 'RESULT')return;
     var request = pending[String(data.id)];
