@@ -2513,12 +2513,12 @@ function loadAnnouncement(){
 }
 
 function focusAnnouncement(){
-
-  document.getElementById('announcementBox')
-    .scrollIntoView({
-      behavior:'smooth',
-      block:'center'
-    });
+  if(typeof lensaCloseOtherModules==='function')lensaCloseOtherModules();
+  ['homeHero','serviceLauncher','announcementBox','updated','quickAccessSection','homeGrid','homeFooter'].forEach(function(id){showHomeSection(id,true);});
+  if(typeof setLensaNavActive==='function')setLensaNavActive('home');
+  closeLensaDrawer();
+  const target=document.getElementById('announcementBox');
+  if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'center'});},60);
 }
 
 
