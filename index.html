@@ -3239,7 +3239,7 @@ function closePresensiModule(){
   document.getElementById('presensiModule').style.display='none';
   ['homeHero','serviceLauncher','announcementBox','updated','quickAccessSection','homeGrid','homeFooter'].forEach(function(id){showHomeSection(id,true);});
   document.getElementById('tjAttendanceFormPanel').style.display='none'; document.getElementById('tjAdminPanel').style.display='none';
-  window.scrollTo({top:0,behavior:'smooth'}); loadMenus();loadAnnouncement();loadAgendas();loadQuickAccess();
+  window.scrollTo({top:0,behavior:'smooth'}); loadMenus();loadAnnouncement();loadAgendas();loadQuickAccess(); if(typeof setLensaNavActive==='function')setLensaNavActive('home');
 }
 
 let combinedEmployee=null, combinedSelfieDataUrl='', combinedActivityPhotoDataUrl='', combinedSigDrawing=false, combinedSigInk=false;
@@ -3709,7 +3709,7 @@ function openRekapCutiApp() {
 function closeRekapCutiApp() {
   document.getElementById('rekapCutiApp').style.display = 'none';
   document.body.style.overflow = '';
-  window.scrollTo(0,0);
+  window.scrollTo(0,0); if(typeof setLensaNavActive==='function')setLensaNavActive('home');
 }
 function showRekapCutiHome() {
   document.getElementById('rcHome').style.display = 'block';
@@ -3923,7 +3923,7 @@ function resetRekapCutiBalanceForm(){
 // ===== REKAP TURUN JAGA =====
 let rtjCategory='PNS',rtjRoster=[],rtjEmployee=null,rtjRecords=[];
 function openRekapTJApp(){document.getElementById('rekapTJApp').style.display='block';document.body.style.overflow='hidden';showRekapTJRoster();}
-function closeRekapTJApp(){document.getElementById('rekapTJApp').style.display='none';document.body.style.overflow='';}
+function closeRekapTJApp(){document.getElementById('rekapTJApp').style.display='none';document.body.style.overflow='';if(typeof setLensaNavActive==='function')setLensaNavActive('home');}
 function showRekapTJRoster(){document.getElementById('rtjRosterView').style.display='block';document.getElementById('rtjDetailView').style.display='none';rtjEmployee=null;loadRekapTJRoster();}
 function backRekapTJRoster(){showRekapTJRoster();}
 function loadRekapTJRoster(){const box=document.getElementById('rtjRosterList');box.textContent='Memuat daftar pegawai...';const cats=['PNS','PPPK','PPPK_PARUH_WAKTU','BLUD'];let all=[],pending=cats.length,errors=[];cats.forEach(function(c){google.script.run.withSuccessHandler(function(list){all=all.concat((list||[]).map(e=>({key:e.key,category:c,name:e.name})));if(--pending===0){rtjRoster=all.sort((a,b)=>a.name.localeCompare(b.name,'id'));renderRekapTJRoster(rtjRoster);}}).withFailureHandler(function(e){errors.push(e.message||'Gagal memuat '+c);if(--pending===0){rtjRoster=all.sort((a,b)=>a.name.localeCompare(b.name,'id'));renderRekapTJRoster(rtjRoster);if(!all.length)box.textContent=errors.join('; ');}}).getRekapTJRoster(c);});}
