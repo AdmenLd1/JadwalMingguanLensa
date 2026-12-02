@@ -1432,6 +1432,46 @@ h1{font-size:17px;padding-top:17px}.subtitle{font-size:10px}.description{font-si
 }
 @media(max-width:390px){.lensa-top-btn{padding:0 7px;font-size:9px}.lensa-top-sub{display:none}.hero{padding-left:76px}.logo{width:48px;height:48px;top:24px;left:13px}h1{font-size:15px}.service-tile strong{font-size:10px}}
 
+
+/* Harmonisasi visual untuk seluruh modul mandiri dan dialog admin */
+.overlay{z-index:1100}.loading{z-index:1200}
+.modal{border:1px solid #e5eded;border-radius:16px;box-shadow:0 24px 70px rgba(16,47,64,.18);background:#fff}
+.modal-title{color:#102f40;font-size:18px}
+.modal-header{border-bottom:1px solid #edf1f1;padding-bottom:12px}
+.button{border-radius:9px;font-family:'Poppins',Arial,sans-serif;font-size:11px;font-weight:750;box-shadow:none}
+.button.primary,.button.green{background:#087f7a;color:#fff;border:1px solid #087f7a}
+.button.secondary{background:#edf5f4;color:#315b5b;border:1px solid #e0ebea}
+.button.danger{background:#fff0f0;color:#a33;border:1px solid #f0dada}
+input,select,textarea{border-radius:9px}
+input:focus,textarea:focus,select:focus{border-color:#009e99;box-shadow:0 0 0 3px rgba(0,158,153,.11)}
+#rekapTJApp,#rekapCutiApp{background:#f4f7f7;color:#253943;font-family:'Poppins',Arial,sans-serif}
+#rekapTJApp .rtj-shell,#rekapCutiApp .rc-shell{max-width:1240px}
+#rekapTJApp .rtj-title{color:#102f40;white-space:normal;overflow:visible;font-size:clamp(20px,2.6vw,28px)}
+#rekapTJApp .rtj-panel,#rekapCutiApp .rc-history-panel{border:1px solid #e5eded;border-radius:15px;background:#fff;box-shadow:none}
+#rekapTJApp .rtj-notice{border:1px solid #f1e5c8;border-radius:12px;background:#fffaf0;box-shadow:none;animation:none}
+#rekapTJApp .rtj-person,#rekapCutiApp .rc-group-card,#rekapCutiApp .rc-leave-card{border:1px solid #e5eded;border-radius:12px;background:#fff;box-shadow:none}
+#rekapTJApp .rtj-person:hover,#rekapCutiApp .rc-group-card:hover{border-color:#b9dcd6;box-shadow:0 8px 20px rgba(16,47,64,.06)}
+#rekapTJApp .rtj-stat{border-radius:12px;box-shadow:none}
+#rekapCutiApp .rc-shell{padding-top:22px}
+#rekapCutiApp .rc-header{border:1px solid #e5eded;border-radius:14px;background:#fff;box-shadow:none}
+#rekapCutiApp .rc-brand{color:#102f40}
+#rekapCutiApp .rc-hero{padding:30px;text-align:left;border:1px solid #e5eded;border-radius:15px;background:#fff;box-shadow:none}
+#rekapCutiApp .rc-hero h1{color:#102f40}
+#rekapCutiApp .rc-group-card b,#rekapCutiApp .rc-section-head h3{color:#253943}
+#rekapCutiApp .rc-back,#rekapCutiApp .rc-back-light,#rekapTJApp .rtj-back{border:1px solid #e2eaea;border-radius:9px;background:#edf5f4;color:#315b5b;font-family:'Poppins',Arial,sans-serif}
+#rekapTJApp input,#rekapTJApp select,#rekapTJApp textarea,#rekapCutiApp input,#rekapCutiApp select,#rekapCutiApp textarea{font-family:'Poppins',Arial,sans-serif;border-color:#dce7e7;border-radius:9px}
+#homeFooter{background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#829198!important}
+#homeFooter:before,#homeFooter:after{display:none}
+@media(max-width:760px){
+ #rekapTJApp{padding:12px}
+ #rekapCutiApp .rc-shell{padding:12px 12px 20px}
+ #rekapCutiApp .rc-hero{padding:22px 17px}
+ #rekapCutiApp .rc-header{align-items:flex-start;flex-direction:column}
+ #rekapTJApp .rtj-statgrid{grid-template-columns:1fr}
+ #rekapTJApp .rtj-record{align-items:flex-start;flex-direction:column}
+ .modal{max-height:94vh;padding:16px;border-radius:14px}
+}
+
 </style>
 <style id="suket-lensa-v2-style">.tj-submission-list{display:grid;gap:8px}.tj-activity-card{padding:12px 14px!important;margin:0!important;border-radius:12px!important}.tj-activity-card h4{margin:0 0 5px!important}.tj-activity-card p{margin:5px 0!important}.tj-activity-meta{gap:7px!important;margin:4px 0!important;font-size:12px!important}#suketStandaloneFormV2{margin-top:8px}
 .suket-type-groups{display:grid;gap:12px}.suket-type-box{border:1px solid #cfe7ed;border-radius:16px;background:linear-gradient(135deg,#fff 0%,#f7fcfd 100%);overflow:hidden;box-shadow:0 5px 18px rgba(20,100,120,.06)}.suket-type-box>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 17px;cursor:pointer;user-select:none}.suket-type-box>summary::-webkit-details-marker{display:none}.suket-type-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#e8f7f8;font-size:20px;flex:0 0 40px}.suket-type-heading{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.suket-type-heading b{font-size:14px;color:#164354}.suket-type-heading small{font-size:12px;color:#718991}.suket-type-chevron{font-size:22px;color:#278e9e;transition:transform .2s}.suket-type-box[open] .suket-type-chevron{transform:rotate(180deg)}.suket-type-content{padding:0 14px 14px}.suket-type-content .tj-submission-list{display:grid;gap:9px}.tj-submission-item{padding:12px 14px!important;border:1px solid #e0edf0!important;background:#fff}.suket-admin-type-groups .tj-submission-item{padding:7px 10px!important;margin:0!important;border-radius:11px!important}.suket-admin-type-groups .tj-submission-item>p{margin:2px 0!important;line-height:1.3}.suket-admin-type-groups .tj-submission-item .tj-activity-meta{gap:3px 10px;line-height:1.25}.suket-admin-type-groups .suket-item-top{gap:5px}.suket-admin-type-groups .tj-submission-item .button{margin-top:4px!important;padding:6px 10px!important;min-height:30px}.suket-item-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.suket-item-top>b{font-size:14px}.tj-submission-item>p{margin:6px 0!important}.tj-submission-item .tj-activity-meta{display:flex;flex-wrap:wrap;justify-content:space-between;color:#718991}.tj-submission-item .button{display:inline-flex;margin-top:8px;text-decoration:none}.suket-admin-type-groups{margin-top:10px}.suket-admin-type-groups .tj-empty{margin-bottom:10px}
@@ -1563,7 +1603,7 @@ h1{font-size:17px;padding-top:17px}.subtitle{font-size:10px}.description{font-si
 <button type="button" class="lensa-nav-btn" data-lensa-nav="presensi" onclick="lensaNavigate('presensi')"><span class="lensa-nav-icon">✓</span>Presensi Kegiatan</button>
 <button type="button" class="lensa-nav-btn" data-lensa-nav="cuti" onclick="lensaNavigate('cuti')"><span class="lensa-nav-icon">◷</span>Cuti Pegawai</button>
 <button type="button" class="lensa-nav-btn" data-lensa-nav="turunjaga" onclick="lensaNavigate('turunjaga')"><span class="lensa-nav-icon">☾</span>Rekap Turun Jaga</button></nav>
-<div class="lensa-nav-label">PENGELOLAAN</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon">⚙</span>Panel Admin</button></nav>
+<div class="lensa-nav-label">PENGELOLAAN</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon">⚙</span>Kelola Portal</button></nav>
 <div class="lensa-sidebar-foot">LENSA.ID · Employee Service Portal<br>UPT Puskesmas Lendah I</div></aside>
 <div class="lensa-drawer-backdrop" onclick="closeLensaDrawer()" aria-hidden="true"></div>
 <header class="lensa-topbar"><div class="lensa-top-left"><button class="lensa-mobile-trigger" type="button" onclick="toggleLensaDrawer()" aria-label="Buka navigasi" aria-expanded="false">☰</button><div><div class="lensa-top-title">Employee Service Portal</div><div class="lensa-top-sub">Pusat layanan dan informasi pegawai</div></div></div>
