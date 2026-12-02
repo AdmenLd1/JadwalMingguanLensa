@@ -27,20 +27,22 @@ test('desktop: navigation, collapsible sidebar, UAT banner and modules work', as
   await expect(page.locator('#presensiModule')).toBeVisible();
   await expect(page.locator('#homeHero')).toBeHidden();
   await expect(page.locator('#suketJenisSelector')).toBeVisible();
-  await page.locator('#presensiModule button[onclick="closePresensiModule()"]').click();
+  await page.locator('[data-lensa-nav="home"]').click();
   await expect(page.locator('#homeHero')).toBeVisible();
 
   await page.locator('[data-lensa-nav="cuti"]').click();
   await expect(page.locator('#rekapCutiApp')).toBeVisible();
-  await page.locator('#rekapCutiApp button[onclick="closeRekapCutiApp()"]').click();
+  await page.locator('[data-lensa-nav="home"]').click();
   await expect(page.locator('#rekapCutiApp')).toBeHidden();
 
   await page.locator('[data-lensa-nav="turunjaga"]').click();
   await expect(page.locator('#rekapTJApp')).toBeVisible();
-  await page.locator('#rekapTJApp button[onclick="closeRekapTJApp()"]').click();
+  await page.locator('[data-lensa-nav="home"]').click();
   await expect(page.locator('#rekapTJApp')).toBeHidden();
 
-  await page.locator('.lensa-top-btn.primary').click();
+  await expect(page.locator('[data-lensa-nav="admin"]')).toHaveCount(1);
+  await expect(page.locator('.lensa-top-btn.primary')).toHaveCount(0);
+  await page.locator('[data-lensa-nav="admin"]').click();
   await expect(page.locator('#adminOverlay')).toBeVisible();
   await page.locator('#adminOverlay .close').click();
   expect(pageErrors).toEqual([]);
