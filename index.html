@@ -2314,7 +2314,16 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   var ready = false, sequence = 0, pending = Object.create(null), queue = [];
 
   function deliver(request){
-    if(!ready){queue.push(request);return;}
+    if(!ready){
+      request.timer=window.setTimeout(function(){
+        var index=queue.indexOf(request);
+        if(index<0)return;
+        queue.splice(index,1);
+        if(typeof request.failure==='function')request.failure(new Error('Bridge Apps Script belum merespons. Pastikan file backend/Bridge.html sudah disalin ke proyek Apps Script dan deployment sudah diperbarui.'),request.userObject);
+      },15000);
+      queue.push(request);return;
+    }
+    if(request.timer){window.clearTimeout(request.timer);request.timer=null;}
     pending[request.id] = request;
     request.timer = window.setTimeout(function(){
       var item = pending[request.id];
@@ -2335,7 +2344,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   window.addEventListener('message',function(event){
     var data = event.data || {};
     if(data.channel !== CHANNEL || data.token !== BRIDGE_TOKEN)return;
-    if(event.origin !== 'https://script.google.com' && !/\\.googleusercontent\\.com$/.test(new URL(event.origin).hostname))return;
+    if(event.origin !== 'https://script.google.com' && !/\.googleusercontent\.com$/i.test(event.origin))return;
     if(data.type === 'READY'){ready=true;flushQueue();return;}
     if(data.type !== 'RESULT')return;
     var request = pending[String(data.id)];
