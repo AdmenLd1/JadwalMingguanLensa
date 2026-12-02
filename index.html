@@ -2331,10 +2331,24 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
       delete pending[request.id];
       if(typeof item.failure === 'function') item.failure(new Error('Koneksi ke server terlalu lama. Muat ulang halaman dan coba lagi.'), item.userObject);
     },60000);
-    bridgeFrame.contentWindow.postMessage({
+    // HtmlService dapat membungkus konten Bridge dalam iframe internal Google.
+    // Kirim ke iframe luar dan seluruh descendant frame agar pesan mencapai
+    // dokumen Bridge yang sebenarnya, bukan hanya wrapper script.google.com.
+    var payload={
       channel:CHANNEL,token:BRIDGE_TOKEN,type:'CALL',id:request.id,
       method:request.method,args:request.args
-    },'*');
+    };
+    function postToFrameTree(frameWindow,depth){
+      if(!frameWindow || depth>6)return;
+      try{frameWindow.postMessage(payload,'*');}catch(e){}
+      try{
+        var count=frameWindow.frames.length;
+        for(var i=0;i<count;i++){
+          try{postToFrameTree(frameWindow.frames[i],depth+1);}catch(e){}
+        }
+      }catch(e){}
+    }
+    postToFrameTree(bridgeFrame.contentWindow,0);
   }
 
   function flushQueue(){
