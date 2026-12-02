@@ -1618,11 +1618,11 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
 <button type="button" class="lensa-nav-btn" data-lensa-nav="suket" onclick="lensaNavigate('suket')"><span class="lensa-nav-icon"><i data-lucide="file-check-2"></i></span>Layanan SUKET</button>
 <button type="button" class="lensa-nav-btn" data-lensa-nav="cuti" onclick="lensaNavigate('cuti')"><span class="lensa-nav-icon"><i data-lucide="calendar-check"></i></span>Rekap Cuti</button>
 <button type="button" class="lensa-nav-btn" data-lensa-nav="turunjaga" onclick="lensaNavigate('turunjaga')"><span class="lensa-nav-icon"><i data-lucide="moon-star"></i></span>Rekap Turun Jaga</button></nav>
-<div class="lensa-nav-label">PENGELOLAAN</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon"><i data-lucide="settings-2"></i></span>Kelola Portal</button></nav>
+<div class="lensa-nav-label">SISTEM</div><nav class="lensa-nav"><button type="button" class="lensa-nav-btn" data-lensa-nav="admin" onclick="openAdmin();closeLensaDrawer()"><span class="lensa-nav-icon"><i data-lucide="shield-check"></i></span>Admin</button></nav>
 <div class="lensa-sidebar-foot">LENSA.ID · Employee Service Portal<br>UPT Puskesmas Lendah I</div></aside>
 <div class="lensa-drawer-backdrop" onclick="closeLensaDrawer()" aria-hidden="true"></div>
 <header class="lensa-topbar"><div class="lensa-top-left"><button class="lensa-collapse-trigger" type="button" onclick="toggleLensaSidebar()" aria-label="Ciutkan navigasi" aria-expanded="true"><i data-lucide="panel-left-close"></i></button><button class="lensa-mobile-trigger" type="button" onclick="toggleLensaDrawer()" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button><div><div class="lensa-top-title">Employee Service Portal</div><div class="lensa-top-sub">Pusat layanan dan informasi pegawai</div></div></div>
-<div class="lensa-top-actions"><button type="button" class="lensa-top-btn" onclick="focusAnnouncement()">Pengumuman</button><button type="button" class="lensa-top-btn primary" onclick="openAdmin()">Admin</button></div></header>
+<div class="lensa-top-actions"><button type="button" class="lensa-top-btn" onclick="focusAnnouncement()">Pengumuman</button></div></header>
 <div class="page">
 
   <section class="hero" id="homeHero">
@@ -1649,7 +1649,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   
 
   <div id="updated" style="display:none" aria-hidden="true"></div><div id="quickAccessBar" style="display:none" aria-hidden="true"></div>
-<section class="home-grid home-agenda-grid" id="homeGrid"><div class="home-panel home-agenda-panel"><div class="panel-heading"><div><h2 class="panel-title">Papan Agenda</h2><p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaList"><div class="agenda-empty">Memuat agenda...</div></div></div></section>
+<section class="home-grid home-agenda-grid" id="homeGrid"><div class="home-panel home-agenda-panel"><div class="panel-heading"><div><h2 class="panel-title">Papan Agenda</h2><p class="panel-subtitle">Informasi kegiatan dan agenda mendatang.</p></div></div><div class="agenda-list" id="agendaList"><div class="agenda-empty">Memuat agenda...</div></div></div></section>
 <section class="announcement" id="announcementBox">
 
     <div class="announcement-head">
@@ -1700,7 +1700,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
     </div>
   </footer>
 
-<section class="agenda-module" id="agendaModule" style="display:none"><div class="module-topbar"><div><div class="module-eyebrow">PUSAT INFORMASI PEGAWAI</div><h2 class="agenda-module-title">Jadwal & Agenda</h2><p class="agenda-module-subtitle">Akses dokumen jadwal, tautan kerja, dan agenda kegiatan.</p></div><button class="button secondary" onclick="lensaNavigate('home')"><i data-lucide="house"></i> Beranda</button></div><div class="agenda-module-grid"><section class="home-panel"><div class="panel-heading"><div><h3 class="panel-title">Dokumen & Akses Jadwal</h3><p class="panel-subtitle">Pilih dokumen atau tautan yang tersedia.</p></div><span class="panel-symbol"><i data-lucide="folder-open"></i></span></div><main class="menus" id="menus"></main></section><section class="home-panel"><div class="panel-heading"><div><h3 class="panel-title">Daftar Agenda</h3><p class="panel-subtitle">Agenda kegiatan yang dikelola melalui portal.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaModuleList"></div></section></div></section>
+<section class="agenda-module" id="agendaModule" style="display:none"><div class="module-topbar"><div><div class="module-eyebrow">PUSAT INFORMASI PEGAWAI</div><h2 class="agenda-module-title">Jadwal & Agenda</h2><p class="agenda-module-subtitle">Akses dokumen jadwal, tautan kerja, dan agenda kegiatan.</p></div></div><div class="agenda-module-grid"><section class="home-panel"><div class="panel-heading"><div><h3 class="panel-title">Dokumen & Akses Jadwal</h3><p class="panel-subtitle">Pilih dokumen atau tautan yang tersedia.</p></div><span class="panel-symbol"><i data-lucide="folder-open"></i></span></div><main class="menus" id="menus"></main></section><section class="home-panel"><div class="panel-heading"><div><h3 class="panel-title">Daftar Agenda</h3><p class="panel-subtitle">Agenda kegiatan yang dikelola melalui portal.</p></div><button class="button secondary manage-agenda-btn" onclick="openAgendaManager()"><i data-lucide="calendar-cog"></i> Kelola</button></div><div class="agenda-list" id="agendaModuleList"></div></section></div></section>
 
 <!-- MODUL INTERNAL PRESENSI & SUKET TURUN JAGA -->
   <section class="presensi-module" id="presensiModule" style="display:none">
@@ -1863,7 +1863,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
 
 <!-- REKAP TURUN JAGA: modul mandiri terpisah -->
 <section id="rekapTJApp" style="display:none" aria-label="Modul Rekap Turun Jaga"><div class="rtj-shell">
- <div class="rtj-top"><button class="rc-back" type="button" onclick="closeRekapTJApp()">⌂ Beranda</button><span style="font-size:12px;font-weight:900;color:#087c9c">LENSA.ID</span></div>
+ <div class="rtj-top"><span style="font-size:12px;font-weight:900;color:#087c9c">LENSA.ID</span></div>
  <div style="font-size:11px;color:#67838d;font-weight:800">BERANDA / REKAP TURUN JAGA</div><h1 class="rtj-title">PENCATATAN TURUN JAGA PEGAWAI PUSKESMAS LENDAH I</h1>
  <div class="rtj-notice"><b>ℹ Informasi Pengembangan</b><span>Modul ini masih dalam tahap pengembangan. Mohon periksa kembali setiap catatan dan status pengambilan TJ.</span></div>
  <div id="rtjRosterView" class="rtj-panel"><h3 style="margin:0">Daftar Pegawai</h3><input id="rtjSearch" class="rtj-search" placeholder="⌕ Cari nama pegawai..." oninput="filterRekapTJRoster()"><div id="rtjRosterList" class="rtj-empty">Memuat daftar pegawai...</div></div>
@@ -1876,7 +1876,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
 <section id="rekapCutiApp" aria-label="Modul Rekap Cuti" style="display:none">
   <div class="rc-shell">
     <header class="rc-header">
-      <button class="rc-back" type="button" onclick="closeRekapCutiApp()">⌂ Beranda</button>
+      
       <div class="rc-brand"><span class="rc-brand-icon">📅</span><span>PENCATATAN CUTI PEGAWAI PUSKESMAS LENDAH I</span></div>
     </header>
 
@@ -2439,6 +2439,8 @@ function openAdmin(){
 
   document.getElementById('adminOverlay')
     .classList.add('show');
+  const adminNav=document.querySelector('[data-lensa-nav="admin"]');
+  if(adminNav)adminNav.classList.add('active');
 
   if(adminPassword){
 
@@ -2457,6 +2459,8 @@ function closeAdmin(){
 
   document.getElementById('adminOverlay')
     .classList.remove('show');
+  const adminNav=document.querySelector('[data-lensa-nav="admin"]');
+  if(adminNav)adminNav.classList.remove('active');
 }
 
 function toggleAdminPasswordVisibility(){
@@ -3394,7 +3398,15 @@ function checkMyTjSubmissionUi(){
 function openPresensiAdmin(){
   if(!adminPassword){pendingOpenPresensiAdmin=true;openAdmin();showToast('Masukkan password admin untuk membuka panel presensi.');return;}
   pendingOpenPresensiAdmin=false;
-  document.getElementById('tjAdminPanel').style.display='block';document.getElementById('tjAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});loadTjAdminActivities();
+  closeAdmin();
+  lensaCloseOtherModules();
+  setLensaPrimaryView('module');
+  const module=document.getElementById('presensiModule');
+  if(module)module.style.display='block';
+  setLensaNavActive('suket');
+  document.getElementById('tjAdminPanel').style.display='block';
+  document.getElementById('tjAdminPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  loadTjAdminActivities();
 }
 function loadStandaloneSuketAdminV2(){
   const el=document.getElementById('standaloneSuketAdminQueueV2');if(!el||!adminPassword)return;
