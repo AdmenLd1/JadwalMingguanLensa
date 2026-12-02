@@ -1,0 +1,24 @@
+name: Validate LENSA portal
+"on":
+  pull_request:
+    branches: [main]
+  push:
+    branches: [redesign/modern-enterprise-portal]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate portal JavaScript and navigation
+        run: node scripts/validate-portal.mjs
+      - name: Install Playwright
+        run: |
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser smoke tests
+        run: npx playwright test
