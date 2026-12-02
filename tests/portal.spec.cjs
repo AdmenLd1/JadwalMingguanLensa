@@ -40,8 +40,9 @@ test('desktop: navigation, collapsible sidebar, UAT banner and modules work', as
   await page.locator('#rekapTJApp button[onclick="closeRekapTJApp()"]').click();
   await expect(page.locator('#rekapTJApp')).toBeHidden();
 
-  await page.locator('.lensa-top-btn.primary').click();
+  await page.locator('[data-lensa-admin="true"]').click();
   await expect(page.locator('#adminOverlay')).toBeVisible();
+  await expect(page.locator('#adminOverlay .admin-toolbar button')).toContainText(['Tambah Button', 'Pengumuman', 'Kelola Agenda', 'Akses Cepat', 'Administrasi SUKET']);
   await page.locator('#adminOverlay .close').click();
   expect(pageErrors).toEqual([]);
 });
