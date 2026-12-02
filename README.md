@@ -46,4 +46,4 @@ ID spreadsheet/master/template dan password admin sudah dipindahkan dari source 
 
 ## Catatan rilis redesign
 
-Perubahan UI/UX berada pada branch `redesign/modern-enterprise-portal`. Setelah review dan uji operasional, merge ke `main` agar GitHub Pages memperbarui portal. Uji manual yang disarankan: navigasi desktop/mobile, SUKET Kedinasan dan Non Kedinasan, presensi, upload foto/tanda tangan, penerbitan PDF, rekap cuti, rekap turun jaga, pengelolaan agenda/pengumuman/menu, dan akses admin.
+Redesign UI/UX telah digabungkan ke `main` melalui PR #1. GitHub Pages akan menerbitkan perubahan dari branch utama. Smoke test otomatis Chromium untuk navigasi desktop/mobile dijalankan dalam mode demo; integrasi GAS live, upload foto/tanda tangan, penerbitan PDF, dan hak akses Drive tetap perlu diverifikasi pada lingkungan operasional.
