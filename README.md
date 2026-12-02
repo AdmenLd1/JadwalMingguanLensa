@@ -1,9 +1,9 @@
 # Jadwal Mingguan Pegawai — Puskesmas Lendah I
 
-Frontend GitHub Pages memakai backend Google Apps Script dan database Google Sheets/Drive. `index.html` berasal dari `Index.html` asli; hanya loader bridge ditambahkan. Tampilan tidak didesain ulang.
+Frontend GitHub Pages memakai backend Google Apps Script dan database Google Sheets/Drive. Redesign UI/UX dikerjakan pada `index.html` dengan mempertahankan fungsi modul dan kontrak backend yang sudah ada.
 
 ## Isi
-- `index.html`: frontend asli.
+- `index.html`: frontend portal pegawai, navigasi sidebar/drawer, beranda layanan, dan modul pegawai.
 - `backend/Code.gs`: seluruh backend lama + dispatcher bridge.
 - `backend/Bridge.html`: iframe bridge.
 - `assets/js/config.js`: URL deployment GAS.
@@ -33,3 +33,17 @@ Buka **Settings → Pages → Deploy from a branch**, pilih branch `main` dan fo
 
 ## Keamanan & pengujian
 ID spreadsheet/master/template dan password admin sudah dipindahkan dari source publik ke Script Properties. Jika `ADMIN_PASSWORD` belum diisi, login admin gagal secara aman. Bridge menerima pesan hanya dari origin `https://admenld1.github.io` dan hanya meneruskan fungsi yang masuk allowlist. Uji seluruh alur, khususnya upload foto/tanda tangan, pembuatan PDF, hak akses Drive, SUKET, presensi, dan rekap cuti sebelum portal baru digunakan operasional.
+
+
+## Arah UI/UX — Modern Enterprise
+
+- Navigasi desktop: sidebar tetap; navigasi mobile: drawer dengan backdrop dan tombol hamburger.
+- Beranda berfokus pada layanan pegawai, agenda, pengumuman, dan akses cepat.
+- Layanan utama yang ditautkan dari navigasi: SUKET, presensi kegiatan, cuti pegawai, dan rekap turun jaga.
+- Sistem visual: navy, teal, lime sebagai aksen, latar netral, kartu sederhana, tipografi Poppins.
+- Modul SUKET/presensi, cuti, turun jaga, agenda, pengumuman, serta dialog admin tetap menggunakan fungsi dan backend yang sudah ada.
+- Navigasi baru hanya mengatur perpindahan antarmodul melalui fungsi frontend yang tersedia; tidak mengubah database atau dispatcher GAS.
+
+## Catatan rilis redesign
+
+Perubahan UI/UX berada pada branch `redesign/modern-enterprise-portal`. Setelah review dan uji operasional, merge ke `main` agar GitHub Pages memperbarui portal. Uji manual yang disarankan: navigasi desktop/mobile, SUKET Kedinasan dan Non Kedinasan, presensi, upload foto/tanda tangan, penerbitan PDF, rekap cuti, rekap turun jaga, pengelolaan agenda/pengumuman/menu, dan akses admin.
