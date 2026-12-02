@@ -39,7 +39,7 @@ test('mobile: drawer opens, closes, and service tiles work', async ({ page }) =>
   await expect(trigger).toBeVisible();
   await trigger.click();
   await expect(page.locator('body')).toHaveClass(/lensa-drawer-open/);
-  await page.locator('.lensa-drawer-backdrop').click({ position: { x: 10, y: 10 } });
+  await page.locator('.lensa-drawer-backdrop').click({ position: { x: 350, y: 400 } });
   await expect(page.locator('body')).not.toHaveClass(/lensa-drawer-open/);
 
   await page.getByRole('button', { name: /Informasi Cuti/ }).click();
