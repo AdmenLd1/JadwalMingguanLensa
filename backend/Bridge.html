@@ -4,15 +4,15 @@
   "use strict";
   var ALLOWED_PARENT="https://admenld1.github.io";
   var BRIDGE_TOKEN="JML-2026-7f3a91c2";
-  window.parent.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"READY"},ALLOWED_PARENT);
+  window.top.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"READY"},ALLOWED_PARENT);
   window.addEventListener("message",function(event){
-    if(event.source!==window.parent || event.origin!==ALLOWED_PARENT)return;
+    if(event.source!==window.top || event.origin!==ALLOWED_PARENT)return;
     var req=event.data||{};if(req.channel!=="JADWAL_MINGGUAN_BRIDGE" || req.token!==BRIDGE_TOKEN || req.type!=="CALL")return;
     var id=String(req.id||"");
     google.script.run.withSuccessHandler(function(result){
-      window.parent.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"RESULT",id:id,success:true,result:result},ALLOWED_PARENT);
+      window.top.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"RESULT",id:id,success:true,result:result},ALLOWED_PARENT);
     }).withFailureHandler(function(err){
-      window.parent.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"RESULT",id:id,success:false,error:err&&err.message?err.message:String(err||"Kesalahan server")},ALLOWED_PARENT);
+      window.top.postMessage({channel:"JADWAL_MINGGUAN_BRIDGE",token:BRIDGE_TOKEN,type:"RESULT",id:id,success:false,error:err&&err.message?err.message:String(err||"Kesalahan server")},ALLOWED_PARENT);
     }).dispatchClientCall(String(req.method||""),Array.isArray(req.args)?req.args:[]);
   });
 })();
