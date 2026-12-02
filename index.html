@@ -2304,6 +2304,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   window.JADWAL_DEMO_MODE = false;
   var BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwkSgYSfGKpSRLL9dU5SRnUJNgZ_AUjR6_pbgn1bfSikbR6IpqfniWqEPZXaLgpeWhy/exec';
   var CHANNEL = 'JADWAL_MINGGUAN_BRIDGE';
+  var BRIDGE_TOKEN = 'JML-2026-7f3a91c2';
   var bridgeFrame = document.createElement('iframe');
   bridgeFrame.src = BRIDGE_URL;
   bridgeFrame.title = 'Koneksi layanan Jadwal Mingguan';
@@ -2322,7 +2323,7 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
       if(typeof item.failure === 'function') item.failure(new Error('Koneksi ke server terlalu lama. Muat ulang halaman dan coba lagi.'), item.userObject);
     },60000);
     bridgeFrame.contentWindow.postMessage({
-      channel:CHANNEL,type:'CALL',id:request.id,
+      channel:CHANNEL,token:BRIDGE_TOKEN,type:'CALL',id:request.id,
       method:request.method,args:request.args
     },'*');
   }
@@ -2332,9 +2333,9 @@ body.lensa-sidebar-collapsed .lensa-sidebar{width:76px;padding-left:11px;padding
   }
 
   window.addEventListener('message',function(event){
-    if(event.source !== bridgeFrame.contentWindow)return;
     var data = event.data || {};
-    if(data.channel !== CHANNEL)return;
+    if(data.channel !== CHANNEL || data.token !== BRIDGE_TOKEN)return;
+    if(event.origin !== 'https://script.google.com' && !/\\.googleusercontent\\.com$/.test(new URL(event.origin).hostname))return;
     if(data.type === 'READY'){ready=true;flushQueue();return;}
     if(data.type !== 'RESULT')return;
     var request = pending[String(data.id)];
