@@ -101,15 +101,15 @@ initializeJadwalPicker();
 
 function callJadwalApi(params){
 return new Promise((resolve,reject)=>{
-// Nama callback dibuat sederhana agar kompatibel dengan validasi JSONP Apps Script.
-const callback='jadwalCallback'+Date.now().toString(36)+Math.floor(Math.random()*100000).toString(36);
+// Gunakan nama callback tetap yang sudah terbukti berhasil saat diuji langsung.
+const callback='cekJadwal';
 const script=document.createElement('script');
 const query=new URLSearchParams({...params,callback,_:Date.now()});
 let settled=false;
 const timeout=setTimeout(()=>{
 if(settled)return;
 cleanup();
-reject(new Error('Respons GAS tidak menjalankan callback JSONP. Pastikan deployment Web App menggunakan versi terbaru dan aksesnya Anyone.'));
+reject(new Error('Callback cekJadwal tidak terpanggil. Respons GAS tidak menjalankan JSONP.'));
 },20000);
 function cleanup(){
 settled=true;
@@ -127,10 +127,13 @@ script.async=true;
 script.onerror=()=>{
 if(settled)return;
 cleanup();
-reject(new Error('Browser gagal memuat respons Google Apps Script. Periksa akses deployment Web App.'));
+reject(new Error('Browser gagal memuat script Google Apps Script.'));
 };
 script.onload=()=>{
-// Jika script berhasil dimuat tetapi callback tidak terpanggil, timeout akan memberi pesan spesifik.
+if(!settled&&typeof window[callback]!=='function'){
+cleanup();
+reject(new Error('Script GAS dimuat, tetapi callback JSONP tidak ditemukan.'));
+}
 };
 script.src=JADWAL_API+'?'+query.toString();
 document.head.appendChild(script);
