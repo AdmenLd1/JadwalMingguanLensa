@@ -36,12 +36,36 @@
 .duty-column p{font-size:11px;color:#788b98;line-height:1.5;margin:0}
 @media(max-width:950px){.schedule-tab{padding-inline:12px}.duty-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.module-intro{margin-bottom:17px}.schedule-tabs{margin-right:-2px}.schedule-tab{font-size:11px;min-height:40px;padding:9px 12px}.schedule-workspace{padding:14px}.schedule-workspace-head{align-items:flex-start}.schedule-workspace-head h2{font-size:13px}.schedule-period{font-size:10px}.duty-columns{grid-template-columns:1fr}.week-columns{grid-template-columns:repeat(7,minmax(125px,1fr))}}
+
+.week-picker{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.week-picker label{font-size:11px;font-weight:700;color:var(--muted);display:grid;gap:5px}
+.week-picker select{min-width:155px;padding:10px 34px 10px 11px;border:1px solid #dce9e9;border-radius:9px;background:#fff;color:var(--navy);font:600 12px 'DM Sans';outline:none}
+.week-picker select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #00b9c31a}
+.live-schedule-status{font-size:11px;color:var(--muted);margin-left:auto}
+.live-days{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.live-day{border:1px solid #e1ebeb;border-radius:11px;background:#fff;overflow:hidden;min-width:150px}
+.live-day-head{padding:11px;background:linear-gradient(110deg,#e9f8f7,#f1faee);border-bottom:1px solid #e1ebeb}
+.live-day-head b{display:block;font:600 12px Poppins;color:var(--navy)}
+.live-day-head small{font-size:10px;color:var(--muted)}
+.live-day-meta{padding:8px 10px;background:#fbfdfd;border-bottom:1px solid #edf2f2;font-size:10px;color:var(--deep);line-height:1.6}
+.live-employee{padding:8px 10px;border-bottom:1px solid #f0f3f3}
+.live-employee:last-child{border-bottom:0}
+.live-employee b{display:block;font-size:10px;color:var(--navy);line-height:1.4}
+.live-employee span{display:block;margin-top:3px;font-size:10px;color:#42606c;line-height:1.4;overflow-wrap:anywhere}
+.live-empty{padding:13px 10px;color:#8799a1;font-size:10px}
+.live-note{margin-top:12px;padding:10px 12px;background:#f3faf9;border:1px solid #e0f0ee;border-radius:9px;color:#47636d;font-size:11px}
+@media(max-width:680px){.week-picker{align-items:stretch}.week-picker label{flex:1;min-width:130px}.week-picker select{width:100%;min-width:0}.live-schedule-status{width:100%;margin-left:0}}
+
 </style>
 </head>
 <body><div class="app" id="app"><aside class="sidebar"><div class="brand"><div class="brandmark"><img src="https://admenld1.github.io/JadwalMingguanLensa/WhatsApp%20Image%202026-11-15%20at%2020.59.07.jpeg" alt="Logo UPT Puskesmas Lendah I"></div><div class="brandname">JADWAL LENSA</div></div><div class="navlabel">MENU UTAMA</div><nav class="nav" aria-label="Navigasi utama">
 <button class="active" data-page="home"><span class="ico">⌂</span><span>Beranda</span></button><button data-page="schedule"><span class="ico">▦</span><span>Jadwal Pegawai</span></button><button data-page="outside"><span class="ico">◷</span><span>Agenda Dinas Luar</span></button><button data-page="suket"><span class="ico">▤</span><span>Layanan SUKET</span></button></nav><div class="sidebottom"><strong>LENSA.ID</strong><p>Jadwal Mingguan Lensa V.3</p></div></aside><div class="mobile-shade" id="shade"></div><main class="main"><header class="topbar"><div class="topleft"><button class="hamb" id="toggle" aria-label="Buka atau tutup navigasi">☰</button><div class="crumb"><b id="crumb">Beranda</b> &nbsp; / &nbsp; Puskesmas Lendah I</div></div><div class="topright"><span class="date" id="date"></span><div class="avatar"><img src="https://admenld1.github.io/JadwalMingguanLensa/WhatsApp%20Image%202026-11-15%20at%2020.59.07.jpeg" alt="Logo Puskesmas Lendah I"></div></div></header><section class="content" id="view"></section></main></div><div id="toast" role="status"></div>
 <script>
 const view=document.getElementById('view'),app=document.getElementById('app'),toast=document.getElementById('toast');
+const JADWAL_API='https://script.google.com/macros/s/AKfycbx8927k1S8aYKOj3YrzLLnPWLlOoPrTuxla7Jbd6WhAa4T7-6OZYOKUV5tMSoSFe_WAFw/exec';
+let jadwalMonths=[];
+let jadwalWeeks=[];
+let jadwalRequestToken=0;
 const schedules=[['▦','Jadwal Mingguan','Informasi jadwal mingguan pegawai.'],['⚑','Jadwal Petugas Apel','Daftar petugas apel dan pelaksanaan.'],['▣','Jadwal Petugas Lokmin Bulanan','Pembagian petugas lokakarya mini bulanan.'],['✧','Jadwal Petugas Korve','Jadwal kebersihan dan tugas korve.'],['◷','Jadwal Piketan','Daftar petugas piket.']];
 // Isi masing-masing URL spreadsheet saat tautan Google Sheets sudah tersedia.
 const spreadsheetUrls=['https://docs.google.com/spreadsheets/d/169zLZ1rWRYKD3_HMOi-SJWlnnQMs8-0OtbQp-YXJFpc/edit?gid=483440505#gid=483440505','','','https://docs.google.com/spreadsheets/d/1jbwexC5p4eQxZz0r8XHAvFII2PwkOgqF/edit?gid=721751452#gid=721751452',''];
@@ -56,10 +80,114 @@ renderScheduleContent(0);
 function renderScheduleContent(index){
 const item=schedules[index],target=document.getElementById('schedule-content');
 if(!target)return;
-let body=index===0?`<div class="week-columns">${['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'].map(day=>`<section class="week-day"><div class="week-day-head">${day}</div><div class="week-day-body">Belum ada jadwal untuk ditampilkan.</div></section>`).join('')}</div>`:
-`<div class="duty-columns">${[['Jadwal Petugas','Daftar nama petugas akan ditampilkan di sini.'],['Pembagian Tugas','Rincian pembagian tugas akan ditampilkan di sini.'],['Keterangan','Informasi tambahan dan catatan jadwal.']].map((v,i)=>`<section class="duty-column"><div class="duty-column-icon">${i===0?'♙':i===1?'▤':'ⓘ'}</div><h3>${v[0]}</h3><p>${v[1]}</p></section>`).join('')}</div>`;
+if(index!==0){
+const body=`<div class="duty-columns">${[['Jadwal Petugas','Daftar nama petugas akan ditampilkan di sini.'],['Pembagian Tugas','Rincian pembagian tugas akan ditampilkan di sini.'],['Keterangan','Informasi tambahan dan catatan jadwal.']].map((v,i)=>`<section class="duty-column"><div class="duty-column-icon">${i===0?'♙':i===1?'▤':'ⓘ'}</div><h3>${v[0]}</h3><p>${v[1]}</p></section>`).join('')}</div>`;
 const sheetUrl=spreadsheetUrls[index];
 target.innerHTML=`<section class="schedule-workspace"><div class="schedule-workspace-head"><div><h2>${item[1]}</h2><p>${item[2]}</p></div><div class="schedule-head-actions"><span class="schedule-period">Informasi Jadwal</span><a class="sheet-link ${sheetUrl?'':'pending'}" href="${sheetUrl||'#'}" ${sheetUrl?'target="_blank" rel="noopener noreferrer"':'aria-disabled="true"'} data-sheet-link="${index}">▤ Buka Spreadsheet ↗</a></div></div>${body}</section>`;
+return;
+}
+const sheetUrl=spreadsheetUrls[index];
+target.innerHTML=`<section class="schedule-workspace">
+<div class="schedule-workspace-head"><div><h2>${item[1]}</h2><p>Data jadwal diambil langsung dari Google Spreadsheet.</p></div><div class="schedule-head-actions"><span class="schedule-period">Informasi Jadwal</span><a class="sheet-link" href="${sheetUrl}" target="_blank" rel="noopener noreferrer">▤ Buka Spreadsheet ↗</a></div></div>
+<div class="week-picker">
+<label>Bulan<select id="jadwal-month"><option value="">Memuat bulan...</option></select></label>
+<label>Minggu<select id="jadwal-week" disabled><option value="">Pilih bulan dahulu</option></select></label>
+<span class="live-schedule-status" id="jadwal-status">Menghubungkan ke sumber data...</span>
+</div>
+<div id="jadwal-board"><div class="empty"><strong>Memuat jadwal mingguan</strong>Mohon tunggu, data sedang dibaca dari spreadsheet.</div></div>
+</section>`;
+initializeJadwalPicker();
+}
+
+function callJadwalApi(params){
+return new Promise((resolve,reject)=>{
+const callback='jadwalCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+const script=document.createElement('script');
+const query=new URLSearchParams({...params,callback});
+const timeout=setTimeout(()=>{cleanup();reject(new Error('Waktu tunggu koneksi habis. Periksa deployment Apps Script.'));},20000);
+function cleanup(){clearTimeout(timeout);delete window[callback];if(script.parentNode)script.parentNode.removeChild(script);}
+window[callback]=(data)=>{cleanup();if(data&&data.success)resolve(data);else reject(new Error(data&&data.message?data.message:'API mengembalikan respons yang tidak valid.'));};
+script.onerror=()=>{cleanup();reject(new Error('Tidak dapat mengakses API Google Apps Script.'));};
+script.src=JADWAL_API+'?'+query.toString();
+document.head.appendChild(script);
+});
+}
+
+function initializeJadwalPicker(){
+const monthSelect=document.getElementById('jadwal-month');
+const weekSelect=document.getElementById('jadwal-week');
+const status=document.getElementById('jadwal-status');
+if(!monthSelect||!weekSelect)return;
+monthSelect.addEventListener('change',()=>loadWeeksForMonth(monthSelect.value));
+weekSelect.addEventListener('change',()=>loadSelectedSchedule(weekSelect.value));
+callJadwalApi({action:'months'}).then(result=>{
+jadwalMonths=result.months||[];
+monthSelect.innerHTML=jadwalMonths.length?jadwalMonths.map(m=>`<option value="${m.year}-${m.month}">${escapeHtml(m.label)}</option>`).join(''):'<option value="">Tidak ada bulan tersedia</option>';
+if(!jadwalMonths.length){status.textContent='Tidak ada periode jadwal yang terdeteksi.';return;}
+const now=new Date();
+const current=jadwalMonths.find(m=>m.year===now.getFullYear()&&m.month===now.getMonth()+1);
+const chosen=current||jadwalMonths[jadwalMonths.length-1];
+monthSelect.value=chosen.year+'-'+chosen.month;
+loadWeeksForMonth(monthSelect.value);
+}).catch(error=>{status.textContent='Gagal memuat bulan: '+error.message;document.getElementById('jadwal-board').innerHTML='<div class="empty"><strong>Koneksi data belum berhasil</strong>'+escapeHtml(error.message)+'</div>';});
+}
+
+function loadWeeksForMonth(month){
+const weekSelect=document.getElementById('jadwal-week');
+const status=document.getElementById('jadwal-status');
+const board=document.getElementById('jadwal-board');
+if(!weekSelect)return;
+weekSelect.disabled=true;weekSelect.innerHTML='<option value="">Memuat minggu...</option>';
+status.textContent='Memuat daftar minggu...';
+board.innerHTML='<div class="empty"><strong>Memuat periode</strong>Mohon tunggu.</div>';
+callJadwalApi({action:'weeks',month}).then(result=>{
+jadwalWeeks=result.weeks||[];
+weekSelect.innerHTML=jadwalWeeks.length?jadwalWeeks.map(w=>`<option value="${escapeHtml(w.sheetName)}">${escapeHtml(w.label||w.sheetName)}</option>`).join(''):'<option value="">Tidak ada minggu</option>';
+weekSelect.disabled=!jadwalWeeks.length;
+if(!jadwalWeeks.length){status.textContent='Tidak ada jadwal pada bulan ini.';board.innerHTML='<div class="empty"><strong>Jadwal belum tersedia</strong>Tidak ditemukan sheet untuk bulan yang dipilih.</div>';return;}
+const today=new Date().toISOString().slice(0,10);
+const current=jadwalWeeks.find(w=>w.startDate<=today&&w.endDate>=today);
+const chosen=current||jadwalWeeks[0];
+weekSelect.value=chosen.sheetName;
+loadSelectedSchedule(chosen.sheetName);
+}).catch(error=>{status.textContent='Gagal memuat minggu: '+error.message;board.innerHTML='<div class="empty"><strong>Gagal memuat periode</strong>'+escapeHtml(error.message)+'</div>';});
+}
+
+function loadSelectedSchedule(sheetName){
+if(!sheetName)return;
+const token=++jadwalRequestToken;
+const status=document.getElementById('jadwal-status');
+const board=document.getElementById('jadwal-board');
+status.textContent='Mengambil data '+sheetName+'...';
+board.innerHTML='<div class="empty"><strong>Memuat data jadwal</strong>Mohon tunggu.</div>';
+callJadwalApi({action:'schedule',sheet:sheetName}).then(result=>{
+if(token!==jadwalRequestToken)return;
+renderLiveSchedule(result.data);
+status.textContent='Sumber data: Google Spreadsheet · Diperbarui '+(result.data.updatedAt||'');
+}).catch(error=>{
+if(token!==jadwalRequestToken)return;
+status.textContent='Gagal membaca jadwal.';
+board.innerHTML='<div class="empty"><strong>Data belum dapat ditampilkan</strong>'+escapeHtml(error.message)+'</div>';
+});
+}
+
+function escapeHtml(value){
+return String(value==null?'':value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function renderLiveSchedule(data){
+const board=document.getElementById('jadwal-board');
+if(!board||!data)return;
+const days=data.days||[];
+const cards=days.map(day=>{
+const employees=(day.employees||[]).filter(person=>person.name);
+return `<section class="live-day">
+<div class="live-day-head"><b>${escapeHtml(day.dayName||'')}</b><small>${escapeHtml(day.label||day.date||'')}</small></div>
+<div class="live-day-meta"><b>Seragam:</b> ${escapeHtml(day.uniform||'-')}<br><b>Jilbab:</b> ${escapeHtml(day.hijab||'-')}</div>
+${employees.length?employees.map(person=>`<div class="live-employee"><b>${escapeHtml(person.name)}</b><span>${escapeHtml(person.task||'Belum ada penugasan')}</span></div>`).join(''):'<div class="live-empty">Belum ada data pegawai.</div>'}
+</section>`;
+}).join('');
+board.innerHTML=`<div class="schedule-workspace-head"><div><h2>${escapeHtml(data.period||data.sheetName)}</h2><p>${escapeHtml(data.title||'Jadwal Pegawai Puskesmas Lendah I')}</p></div><span class="schedule-period">${Number(data.totalEmployees)||0} Pegawai</span></div><div class="live-days">${cards}</div><div class="live-note">Jadwal ditampilkan berdasarkan data pada sheet <b>${escapeHtml(data.sheetName)}</b>. Seragam dan jilbab mengikuti keterangan pada spreadsheet.</div>`;
 }
 
 function outside(){view.innerHTML=`<div class="module-intro"><h1>Agenda Dinas Luar</h1><p>Informasi kegiatan kedinasan di luar lingkungan Puskesmas Lendah I.</p></div><div class="empty"><strong>Belum ada agenda dinas luar</strong>Daftar agenda akan ditampilkan di halaman ini setelah data tersedia.</div>`}
