@@ -1,36 +1,36 @@
 
 /**
- * GENERATOR JADWAL MINGGUAN PEGAWAI LENSA
- * Sumber: Google Spreadsheet Jadwal Pegawai Mingguan
- * Format data mengikuti struktur sheet yang diberikan.
+ * Menyajikan halaman web saat dibuka langsung dan API JSONP untuk GitHub Pages.
  */
-
-const CONFIG = {
-  SPREADSHEET_ID: '169zLZ1rWRYKD3_HMOi-SJWlnnQMs8-0OtbQp-YXJFpc',
-  HEADER_ROW: 5,
-  UNIFORM_ROW: 6,
-  HIJAB_ROW: 7,
-  EMPLOYEE_START_ROW: 9,
-  NAME_COLUMN: 2,
-  FIRST_DAY_COLUMN: 3,
-  DAY_COUNT: 7,
-  TIMEZONE: 'Asia/Jakarta'
-};
-
-const MONTHS = [
-  'Januari', 'Februari', 'Maret', 'April',
-  'Mei', 'Juni', 'Juli', 'Agustus',
-  'September', 'Oktober', 'November', 'Desember'
-];
-
-/**
- * Menyajikan antarmuka langsung melalui Google Apps Script HTML Service.
- * Komunikasi data dilakukan dengan google.script.run, bukan JSONP lintas domain.
- */
-function doGet() {
+function doGet(e) {
+  const params = (e && e.parameter) ? e.parameter : {};
+  if (params.action) {
+    let result;
+    try {
+      if (params.action === 'months') result = getAvailableMonths();
+      else if (params.action === 'weeks') result = getAvailableWeeks(params.month);
+      else if (params.action === 'schedule') result = getSchedule(params.sheet);
+      else if (params.action === 'test') result = testConnection();
+      else result = { success: false, message: 'Aksi tidak dikenal.' };
+    } catch (error) {
+      result = { success: false, message: error && error.message ? error.message : String(error) };
+    }
+    return outputResponse(result, params.callback);
+  }
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Jadwal Mingguan Pegawai LENSA')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/** Mengembalikan JSON atau JSONP untuk akses lintas domain. */
+function outputResponse(data, callback) {
+  const json = JSON.stringify(data);
+  if (callback && /^[a-zA-Z_$][0-9a-zA-Z_$]*$/.test(callback)) {
+    return ContentService.createTextOutput(callback + '(' + json + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 /**
