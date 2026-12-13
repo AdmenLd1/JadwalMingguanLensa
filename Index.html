@@ -111,27 +111,23 @@ const cleanup=()=>{
  try{delete window[callback];}catch(e){window[callback]=undefined;}
 };
 const timer=setTimeout(()=>{
- if(settled)return;settled=true;cleanup();
+ if(settled)return;
+ settled=true;cleanup();
  reject(new Error('Waktu tunggu koneksi data habis. Periksa deployment Apps Script.'));
 },20000);
 window[callback]=(result)=>{
- if(settled)return;settled=true;clearTimeout(timer);cleanup();
+ if(settled)return;
+ settled=true;clearTimeout(timer);cleanup();
  if(result&&result.success)resolve(result);
  else reject(new Error(result&&result.message?result.message:'Gagal membaca data jadwal.'));
 };
 script.onerror=()=>{
- if(settled)return;settled=true;clearTimeout(timer);cleanup();
+ if(settled)return;
+ settled=true;clearTimeout(timer);cleanup();
  reject(new Error('Tidak dapat mengakses endpoint Google Apps Script.'));
 };
 script.src=JADWAL_API+'?'+query.toString();
 document.head.appendChild(script);
-});
-})
-.withFailureHandler(error=>reject(new Error(error&&error.message?error.message:String(error))));
-if(params.action==='months')runner.getAvailableMonths();
-else if(params.action==='weeks')runner.getAvailableWeeks(params.month);
-else if(params.action==='schedule')runner.getSchedule(params.sheet);
-else reject(new Error('Permintaan data tidak dikenal.'));
 });
 }
 
