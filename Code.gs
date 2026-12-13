@@ -1,3 +1,25 @@
+/**
+ * GENERATOR JADWAL MINGGUAN PEGAWAI LENSA
+ * Sumber: Google Spreadsheet Jadwal Pegawai Mingguan
+ * Format data mengikuti struktur sheet yang diberikan.
+ */
+const CONFIG = {
+  SPREADSHEET_ID: '169zLZ1rWRYKD3_HMOi-SJWlnnQMs8-0OtbQp-YXJFpc',
+  HEADER_ROW: 5,
+  UNIFORM_ROW: 6,
+  HIJAB_ROW: 7,
+  EMPLOYEE_START_ROW: 9,
+  NAME_COLUMN: 2,
+  FIRST_DAY_COLUMN: 3,
+  DAY_COUNT: 7,
+  TIMEZONE: 'Asia/Jakarta'
+};
+const MONTHS = [
+  'Januari', 'Februari', 'Maret', 'April',
+  'Mei', 'Juni', 'Juli', 'Agustus',
+  'September', 'Oktober', 'November', 'Desember'
+];
+
 
 /**
  * Menyajikan halaman web saat dibuka langsung dan API JSONP untuk GitHub Pages.
