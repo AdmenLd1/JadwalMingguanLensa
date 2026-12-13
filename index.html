@@ -101,13 +101,37 @@ initializeJadwalPicker();
 
 function callJadwalApi(params){
 return new Promise((resolve,reject)=>{
-const callback='jadwalCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+// Nama callback dibuat sederhana agar kompatibel dengan validasi JSONP Apps Script.
+const callback='jadwalCallback'+Date.now().toString(36)+Math.floor(Math.random()*100000).toString(36);
 const script=document.createElement('script');
-const query=new URLSearchParams({...params,callback});
-const timeout=setTimeout(()=>{cleanup();reject(new Error('Waktu tunggu koneksi habis. Periksa deployment Apps Script.'));},20000);
-function cleanup(){clearTimeout(timeout);delete window[callback];if(script.parentNode)script.parentNode.removeChild(script);}
-window[callback]=(data)=>{cleanup();if(data&&data.success)resolve(data);else reject(new Error(data&&data.message?data.message:'API mengembalikan respons yang tidak valid.'));};
-script.onerror=()=>{cleanup();reject(new Error('Tidak dapat mengakses API Google Apps Script.'));};
+const query=new URLSearchParams({...params,callback,_:Date.now()});
+let settled=false;
+const timeout=setTimeout(()=>{
+if(settled)return;
+cleanup();
+reject(new Error('Respons GAS tidak menjalankan callback JSONP. Pastikan deployment Web App menggunakan versi terbaru dan aksesnya Anyone.'));
+},20000);
+function cleanup(){
+settled=true;
+clearTimeout(timeout);
+try{delete window[callback];}catch(e){window[callback]=undefined;}
+if(script.parentNode)script.parentNode.removeChild(script);
+}
+window[callback]=(data)=>{
+if(settled)return;
+cleanup();
+if(data&&data.success)resolve(data);
+else reject(new Error(data&&data.message?data.message:'API mengembalikan respons yang tidak valid.'));
+};
+script.async=true;
+script.onerror=()=>{
+if(settled)return;
+cleanup();
+reject(new Error('Browser gagal memuat respons Google Apps Script. Periksa akses deployment Web App.'));
+};
+script.onload=()=>{
+// Jika script berhasil dimuat tetapi callback tidak terpanggil, timeout akan memberi pesan spesifik.
+};
 script.src=JADWAL_API+'?'+query.toString();
 document.head.appendChild(script);
 });
