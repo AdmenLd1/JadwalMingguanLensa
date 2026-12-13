@@ -62,7 +62,8 @@
 <button class="active" data-page="home"><span class="ico">⌂</span><span>Beranda</span></button><button data-page="schedule"><span class="ico">▦</span><span>Jadwal Pegawai</span></button><button data-page="outside"><span class="ico">◷</span><span>Agenda Dinas Luar</span></button><button data-page="suket"><span class="ico">▤</span><span>Layanan SUKET</span></button></nav><div class="sidebottom"><strong>LENSA.ID</strong><p>Jadwal Mingguan Lensa V.3</p></div></aside><div class="mobile-shade" id="shade"></div><main class="main"><header class="topbar"><div class="topleft"><button class="hamb" id="toggle" aria-label="Buka atau tutup navigasi">☰</button><div class="crumb"><b id="crumb">Beranda</b> &nbsp; / &nbsp; Puskesmas Lendah I</div></div><div class="topright"><span class="date" id="date"></span><div class="avatar"><img src="https://admenld1.github.io/JadwalMingguanLensa/WhatsApp%20Image%202026-11-15%20at%2020.59.07.jpeg" alt="Logo Puskesmas Lendah I"></div></div></header><section class="content" id="view"></section></main></div><div id="toast" role="status"></div>
 <script>
 const view=document.getElementById('view'),app=document.getElementById('app'),toast=document.getElementById('toast');
-// Data diambil langsung melalui google.script.run pada Google Apps Script.
+// Data diambil melalui endpoint JSONP agar berjalan di GitHub Pages maupun Apps Script.
+const JADWAL_API='https://script.google.com/macros/s/AKfycbx8927k1S8aYKOj3YrzLLnPWLlOoPrTuxla7Jbd6WhAa4T7-6OZYOKUV5tMSoSFe_WAFw/exec';
 let jadwalMonths=[];
 let jadwalWeeks=[];
 let jadwalRequestToken=0;
@@ -101,10 +102,30 @@ initializeJadwalPicker();
 
 function callJadwalApi(params){
 return new Promise((resolve,reject)=>{
-const runner=google.script.run
-.withSuccessHandler(result=>{
-if(result&&result.success)resolve(result);
-else reject(new Error(result&&result.message?result.message:'Gagal membaca data jadwal.'));
+const callback='jadwalCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+const query=new URLSearchParams({...params,callback});
+const script=document.createElement('script');
+let settled=false;
+const cleanup=()=>{
+ if(script.parentNode)script.parentNode.removeChild(script);
+ try{delete window[callback];}catch(e){window[callback]=undefined;}
+};
+const timer=setTimeout(()=>{
+ if(settled)return;settled=true;cleanup();
+ reject(new Error('Waktu tunggu koneksi data habis. Periksa deployment Apps Script.'));
+},20000);
+window[callback]=(result)=>{
+ if(settled)return;settled=true;clearTimeout(timer);cleanup();
+ if(result&&result.success)resolve(result);
+ else reject(new Error(result&&result.message?result.message:'Gagal membaca data jadwal.'));
+};
+script.onerror=()=>{
+ if(settled)return;settled=true;clearTimeout(timer);cleanup();
+ reject(new Error('Tidak dapat mengakses endpoint Google Apps Script.'));
+};
+script.src=JADWAL_API+'?'+query.toString();
+document.head.appendChild(script);
+});
 })
 .withFailureHandler(error=>reject(new Error(error&&error.message?error.message:String(error))));
 if(params.action==='months')runner.getAvailableMonths();
